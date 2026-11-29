@@ -16,7 +16,7 @@ dig.df$TRTMT <- factor(dig.df$TRTMT,
 function(input, output){
   output$Proportion_of_Participants <- renderPlot({
     ggplot(dig.df, aes(x=factor(TRTMT)))+
-      geom_bar(aes(y = after_stat(prop), group = 1), fill = c("cyan3", "cyan4") )+
+      geom_bar(aes(y = after_stat(prop), group = 1), fill = c("cyan3", "cyan4"))+
       scale_y_continuous(labels = scales::label_percent()) +
       labs(x = "Treatment group", y = "Percentage of Participants")
   })
@@ -28,7 +28,7 @@ age_range <- reactive({
 
 output$placeboBox <- renderInfoBox({
   
-  patients <- age_range()
+  patients <- age_range() 
   
   total <- sum(patients$TRTMT %in% c("Placebo","Treatment"))
   placebo <- sum(patients$TRTMT == "Placebo", na.rm = T)
