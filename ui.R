@@ -25,8 +25,8 @@ body<-dashboardBody(fluidRow(infoBox("Men", value="70%", icon=icon("mars"), fill
                               font-weight: bold;
                               font-size:32px;}'))),
     tabItems(tabItem(tabName = "Home",
-                     fluidRow(box(title = "Proportion  of Participants in Trial",background="fuchsia", solidHeader=TRUE,width = 7, plotOutput("Proportion _of_Participants"), height=250)),
-    box(title="Select Patients Age:", background="black", sliderInput("slider","Patients Age:", min=10, max=100, value=45))
+                     fluidRow(box(title = "Proportion  of Participants in Trial",background="fuchsia", solidHeader=TRUE,width = 7, plotOutput("Proportion _of_Participants"), height=350)),
+    box(title="Select Patients Age:", background="black", sliderInput("slider","Patients Age:", min=21, max=90, value=45))
 ), 
 tabItem(tabName = "Participants", h2("Participants of the Trial Information")), 
 tabItem(tabName = "Baseline_Characteristics", h2("Baseline Characteristics content")),
