@@ -66,12 +66,22 @@ output$digoxinBox <- renderInfoBox({
 ### Baseline Characteristics Page Server -Pietro
 
 output$clinicalPlot <- renderPlot({
-  measurement <-switch(input$clinicalVariable, "SYSBP" = "Systolic blod pressure (mmHg)", "DIABP" = "Diastolic blod pressure (mmHg)", "CREAT"="Serum creatinine (mg/dL)")
+  measurement <-switch(input$clinicalVariable, "SYSBP" = "Systolic blod pressure (mmHg)", "DIABP" = "Diastolic blod pressure (mmHg)", "CREAT"="Serum creatinine (mg/dL)" , "HEARTRTE" = "Heart Rate (beats/min" )
   ggplot(dig.df, aes(x = .data[[input$clinicalVariable]]))+
-    geom_histogram(bins=30, fill = "#81A1C1", colour = "white", na.rm = T)+
+    geom_histogram(fill = "#81A1C1", colour = "white", na.rm = T)+
     labs(x = measurement, y = "Number of Participants") + theme_minimal()
 })
 
+output$nyhaPlot <- renderPlot({
+  nyha <- factor(dig.df$FUNCTCLS, levels = c(1,2,3,4), labels = c("I", "II", "III", "IV"),
+                 ordered = T)
+  
+  ggplot(data.frame(nyha), aes(x = nyha))+
+    geom_bar(fill = "#81A1C1", colour = "white")+
+    scale_x_discrete(drop = F)+
+    labs(x = "NYHA Functional Class", y = "Number of Participants")+
+    theme_minimal()
+})
 
 ### Undertsanding the Data Page Server -Caoimhe
 

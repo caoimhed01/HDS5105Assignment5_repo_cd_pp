@@ -45,7 +45,7 @@ tabItem(tabName = "Participants", h2("Participants of the Trial Information Page
 tabItem(tabName = "Baseline_Characteristics", 
         h2("Baseline Characteristics content"), p("Here the participants' information at the beginning of the Digoxin Trial can be explored, including heart health, symptoms, medical history, and medication use. Below you can choose a section to see what was recorded."),
   fluidRow(tabBox(width = 12, 
-                  tabPanel("Heart Health and Measurements", selectInput("clinicalVariable", "Select a measurement:", choices = c("Systolic blod pressure (mmHg)" = "SYSBP", "Diastolic blod pressure (mmHg)" = "DIABP", "Serum creatinine (mg/dL)" = "CREAT" )) ,plotOutput("clinicalPlot"), 
+                  tabPanel("Heart Health and Measurements", selectInput("clinicalVariable", "Select a measurement:", choices = c("Systolic blod pressure (mmHg)" = "SYSBP", "Diastolic blod pressure (mmHg)" = "DIABP", "Serum creatinine (mg/dL)" = "CREAT", "Heart Rate (beats/min)" = "HEARTRTE" )) ,plotOutput("clinicalPlot"), 
                            h3("NHYA Functional Class"), plotOutput("nyhaPlot")),
                   tabPanel("Signs and Symptoms", plotOutput("symptomsPlot")),
                   tabPanel("Medical History", plotOutput("medicalHistoryPlot")),
