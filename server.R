@@ -3,6 +3,7 @@
 library(shiny)
 library(shinydashboard)
 library(ggplot2)
+library(dplyr)
 
 dig.df <- read.csv("DIG-1.csv")
 
@@ -68,7 +69,7 @@ output$digoxinBox <- renderInfoBox({
 output$clinicalPlot <- renderPlot({
   measurement <-switch(input$clinicalVariable, "SYSBP" = "Systolic blod pressure (mmHg)", "DIABP" = "Diastolic blod pressure (mmHg)", "CREAT"="Serum creatinine (mg/dL)" , "HEARTRTE" = "Heart Rate (beats/min" )
   ggplot(dig.df, aes(x = .data[[input$clinicalVariable]]))+
-    geom_histogram(fill = "#81A1C1", colour = "white", na.rm = T)+
+    geom_histogram(bins = 50, fill = "#81A1C1", colour = "white", na.rm = T)+
     labs(x = measurement, y = "Number of Participants") + theme_minimal()
 })
 
@@ -80,6 +81,21 @@ output$nyhaPlot <- renderPlot({
     geom_bar(fill = "#81A1C1", colour = "white")+
     scale_x_discrete(drop = F)+
     labs(x = "NYHA Functional Class", y = "Number of Participants")+
+    theme_minimal()
+})
+
+output$medicalHistoryPlot <- renderPlot({
+  medHistory.df <- dig.df%>%
+    filter(DIABETES %in% c(0,1), HYPERTEN %in% c(0,1)) %>%
+    group_by(DIABETES, HYPERTEN)%>%
+    summarise(n = n(), .groups = "drop")%>%
+    mutate(percentage = n / sum(n)*100)%>%
+    mutate(condition = factor(paste0(DIABETES, HYPERTEN), levels = c("10", "01", "11", "00"),
+                              labels= c ("Diabetes only", "Hypertension only", "Both", "Neither")))
+  ggplot(medHistory.df, aes(x=condition, y = percentage))+
+    geom_col(fill = "#81A1C1", colour = "white")+
+    scale_x_discrete(drop= F)+
+    labs(x= NULL, y = "Percentage of Participants (%)", title = "Diabetes and Hypertension at Baseline")+
     theme_minimal()
 })
 
