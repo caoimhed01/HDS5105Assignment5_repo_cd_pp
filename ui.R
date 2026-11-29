@@ -29,7 +29,7 @@ body<-dashboardBody(use_theme(dashboard_theme), fluidRow(infoBox("Men", value="7
                               font-weight: bold;
                               font-size:32px;}'))),
     tabItems(tabItem(tabName = "Home",
-                     fluidRow(box(title = "Proportion of Participants in Trial",background="fuchsia", solidHeader=TRUE,width = 7, plotOutput("Proportion_of_Participants"), height=350)),
+                     fluidRow(box(title = "Proportion of Participants in Trial",background="teal", solidHeader=TRUE,width = 7, plotOutput("Proportion_of_Participants"), height=350)),
     box(title="Select Patients Age:", sliderInput("slider","Age range:", min=21, max=90, value=45))
 ), 
 tabItem(tabName = "Participants", h2("Participants of the Trial Information")), 
