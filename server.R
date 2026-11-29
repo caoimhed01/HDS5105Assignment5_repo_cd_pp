@@ -22,8 +22,6 @@ function(input, output){
   })
 }
 
-
-
 ### Participants Page Server -Caoimhe
 
 
@@ -36,11 +34,9 @@ function(input, output){
 
 
 
-### Comparing Characteristics Page Server -Pietro
-
+### Comparing Characteristics Page Server  -Pietro
 
 
 ### Patient Outcome Server Page  -
-
 
 
