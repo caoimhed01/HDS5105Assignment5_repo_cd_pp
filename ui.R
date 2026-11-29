@@ -13,7 +13,7 @@ library(shinydashboard)
 
 #start on UI#
 dashboard_theme<- create_theme(adminlte_color(light_blue="#434C5E"), 
-                               adminlte_sidebar(width="400px", dark_bg = "#D8DEE9", dark_hover_bg = "#81A1C1", dark_color = "#2E3440"), adminlte_global(content_bg = "#FFF", box_bg = "#D8DEE9", info_box_bg="#D8DEE9"))
+                               adminlte_sidebar(width="250px", dark_bg = "#D8DEE9", dark_hover_bg = "#81A1C1", dark_color = "#2E3440"), adminlte_global(content_bg = "#FFF", box_bg = "#D8DEE9", info_box_bg="#D8DEE9"))
 
 
 sidebar<-dashboardSidebar(width=250,sidebarSearchForm(textId="searchText", buttonId ="searchButton", label="Search..."),
@@ -30,6 +30,7 @@ body<-dashboardBody(use_theme(dashboard_theme),
                               font-family: "Georgia", Times, "Times New Roman", serif;
                               font-weight: bold;
                               font-size:32px;}'))),
+### Home Ui Page -Caoimhe
 tabItems(tabItem(tabName = "Home",
                  h2("Welcome to The Digoxin Trial Dataset Homepage."), p("Here the Digoixn Trial can be explored in terms of the percentage of patients in the Digoxin and Placebo groups. Below you can select an age range and visualise the percentage of patients in the trial."),
                  fluidRow(infoBoxOutput("totalParticipantsBox", width=12)),
@@ -40,9 +41,20 @@ column(width=4,box(width=NULL, title="Select Patients Age:", sliderInput("slider
        infoBoxOutput("digoxinBox", width=12), infoBoxOutput("placeboBox", width=12)))), 
 tabItem(tabName = "Participants", h2("Participants of the Trial Information Page"), p("Here the Porportion of participants in total in the trial can be explored")), 
 
-tabItem(tabName = "Baseline_Characteristics", h2("Baseline Characteristics content")),
+### Baseline Characteristics UI Page -Pietro
+tabItem(tabName = "Baseline_Characteristics", 
+        h2("Baseline Characteristics content"), p("Here the participants' information at the beginning of the Digoxin Trial can be explored, including heart health, symptoms, medical history, and medication use. Below you can choose a section to see what was recorded."),
+  fluidRow(tabBox(width = 12, 
+                  tabPanel("Heart Health and Measurements", selectInput("clinicalVariable", "Select a measurement:", choices = c("Systolic blod pressure (mmHg)" = "SYSBP", "Diastolic blod pressure (mmHg)" = "DIABP", "Serum creatinine (mg/dL)" = "CREAT" )) ,plotOutput("clinicalPlot"), 
+                           h3("NHYA Functional Class"), plotOutput("nyhaPlot")),
+                  tabPanel("Signs and Symptoms", plotOutput("symptomsPlot")),
+                  tabPanel("Medical History", plotOutput("medicalHistoryPlot")),
+                  tabPanel("Medication Use", plotOutput("medicationPlot")))),
+
+
+
 tabItem(tabName= "Understanding_the_data", h2("Understanding the data")),
 tabItem(tabName = "comparing_characteristics", h2("Comparing Characteristics")), 
-tabItem(tabName = "patient_outcomes", h2("Patient Outcomes"))))
+tabItem(tabName = "patient_outcomes", h2("Patient Outcomes")))))
 
 ui <- dashboardPage(dashboardHeader(title = "Digoxin Trial", titleWidth = 250),sidebar, body)

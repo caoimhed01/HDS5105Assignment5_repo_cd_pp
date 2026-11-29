@@ -18,7 +18,8 @@ function(input, output){
     ggplot(dig.df, aes(x=factor(TRTMT)))+
       geom_bar(aes(y = after_stat(prop), group = 1), fill = c("cyan3", "cyan4"))+
       scale_y_continuous(labels = scales::label_percent()) +
-      labs(x = "Treatment group", y = "Percentage of Participants")
+      labs(x = "Treatment group", y = "Percentage of Participants")+
+      theme_minimal()
   })
 
 
@@ -64,6 +65,12 @@ output$digoxinBox <- renderInfoBox({
 
 ### Baseline Characteristics Page Server -Pietro
 
+output$clinicalPlot <- renderPlot({
+  measurement <-switch(input$clinicalVariable, "SYSBP" = "Systolic blod pressure (mmHg)", "DIABP" = "Diastolic blod pressure (mmHg)", "CREAT"="Serum creatinine (mg/dL)")
+  ggplot(dig.df, aes(x = .data[[input$clinicalVariable]]))+
+    geom_histogram(bins=30, fill = "#81A1C1", colour = "white", na.rm = T)+
+    labs(x = measurement, y = "Number of Participants") + theme_minimal()
+})
 
 
 ### Undertsanding the Data Page Server -Caoimhe
