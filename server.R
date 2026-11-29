@@ -6,9 +6,12 @@ library(ggplot2)
 
 dig.df <- read.csv("DIG-1.csv")
 
-server<- function(input, output){
-  output$progressBox <- renderInfoBox({
-    infoBox(title = "Selected Age", value = input$slider, icon = icon("users"), color = "blue")
-  })
+function(input, output) {
   
+  output$Proportion_of_Participants <- renderPlot({
+    ggplot(dig.df, aes(x = factor(TRTMT))) +
+      geom_bar(aes(y = after_stat(prop), group = 1))+
+      scale_y_continuous(labels = scales::label_percent())+
+      labs(x = "Treatment group", y = "Percentage of participants")
+  })
 }
