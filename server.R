@@ -20,7 +20,43 @@ function(input, output){
       scale_y_continuous(labels = scales::label_percent()) +
       labs(x = "Treatment group", y = "Percentage of Participants")
   })
-}
+
+
+age_range <- reactive({ 
+  subset(dig.df, AGE >= input$slider[1] & AGE <= input$slider[2])
+})
+
+output$placeboBox <- renderInfoBox({
+  
+  patients <- age_range()
+  
+  total <- sum(patients$TRTMT %in% c("Placebo","Treatment"))
+  placebo <- sum(patients$TRTMT == "Placebo", na.rm = T)
+  
+  percentage <- if (total >0) {
+    paste0(round(placebo / total * 100, 1), "%")
+  } else {
+    "N/A"
+  }
+  
+  infoBox( title = "Placebo", value = percentage, icon = icon("users"), color = "blue" ,fill = T)
+})
+
+output$digoxinBox <- renderInfoBox({
+  
+  patients <- age_range()
+  
+  total <- sum(patients$TRTMT %in% c("Placebo","Treatment"))
+  digoxin <- sum(patients$TRTMT == "Treatment", na.rm = T)
+  
+  percentage <- if (total >0) {
+    paste0(round(digoxin / total * 100, 1), "%")
+  } else {
+    "N/A"
+  }
+  
+  infoBox( title = "Digoxin", value = percentage, icon = icon("pills"), color = "teal" ,fill = T)
+})
 
 ### Participants Page Server -Caoimhe
 
@@ -40,3 +76,4 @@ function(input, output){
 ### Patient Outcome Server Page  -
 
 
+}
