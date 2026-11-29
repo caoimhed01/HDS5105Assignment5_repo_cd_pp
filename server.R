@@ -4,7 +4,7 @@ library(shiny)
 library(shinydashboard)
 library(ggplot2)
 
-
+dig.df <- read.csv("DIG-1.csv")
 
 function(input, output){
   output$Proportion_of_Participants <- renderPlot({
