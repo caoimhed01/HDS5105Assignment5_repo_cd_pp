@@ -34,7 +34,7 @@ body<-dashboardBody(use_theme(dashboard_theme),
 tabItems(tabItem(tabName = "Home",
                  h2("Welcome to The Digoxin Trial Dataset Homepage."), p("Here the Digoixn Trial can be explored along with the participant's baseline characteristics. The participants characteristics can be compared and the outcomes of the Digoxin Trial explored."),
             fluidRow(column(width=8,
-            box(title = "About the Digoxin Trial", background="teal", solidHeader=TRUE,width = NULL, 
+            box(title = "About the Digoxin Trial", background="light-blue", solidHeader=TRUE,width = NULL, 
             p("Participants were randmoly assigned to received Digoxin or Placebo treatment. The percentage of patient's in both groups is visualised."), 
             plotOutput("Proportion_of_Participants"), height=550)
        ),
