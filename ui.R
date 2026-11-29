@@ -12,7 +12,8 @@ library(shinydashboard)
 sidebar<-dashboardSidebar(width=250,sidebarSearchForm(textId="searchText", buttonId ="searchButton", label="Search..."),sidebarMenu(
     menuItem("Home", tabName ="Home", icon=icon("home")), 
     menuItem("Participants", tabName = "Participants", icon=icon("users")), 
-    menuItem("Baseline Characteristics", tabName = "Baseline_Characteristics", icon=icon("clipboard-list")), 
+    menuItem("Baseline Characteristics", tabName = "Baseline_Characteristics", icon=icon("clipboard-list"
+                                                                                         )), 
     menuItem("Understanding the Data", tabName = "Understanding_the_data", icon=icon("chart-simple")),
     menuItem("Comparing Characteristics", tabName = "comparing_characteristics", icon=icon("chart-line")),
     menuItem("Patient Ouctomes", tabName = "patient_outcomes", icon=icon("heart-pulse")))
