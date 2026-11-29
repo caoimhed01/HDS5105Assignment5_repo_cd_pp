@@ -29,10 +29,14 @@ function(input, output){
 ### Baseline Characteristics Page Server -Pietro
 
 
+
 ### Undertsanding the Data Page Server -Caoimhe
 
 
-### Comparing Characteristics Page Server -Pietro
+
+### Comparing Characteristics Page Server  -Pietro
 
 
 ### Patient Outcome Server Page  -
+
+
