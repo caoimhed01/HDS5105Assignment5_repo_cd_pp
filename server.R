@@ -22,6 +22,8 @@ function(input, output){
   })
 }
 
+
+
 ### Participants Page Server -Caoimhe
 
 
@@ -29,10 +31,16 @@ function(input, output){
 ### Baseline Characteristics Page Server -Pietro
 
 
+
 ### Undertsanding the Data Page Server -Caoimhe
+
 
 
 ### Comparing Characteristics Page Server -Pietro
 
 
+
 ### Patient Outcome Server Page  -
+
+
+
