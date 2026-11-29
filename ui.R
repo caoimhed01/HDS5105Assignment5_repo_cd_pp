@@ -14,7 +14,8 @@ dashboard_theme<- create_theme(adminlte_color(light_blue="#434C5E"),
                                adminlte_sidebar(width="400px", dark_bg = "#D8DEE9", dark_hover_bg = "#81A1C1", dark_color = "#2E3440"), adminlte_global(content_bg = "#FFF", box_bg = "#D8DEE9", info_box_bg="#D8DEE9"))
 
 
-sidebar<-dashboardSidebar(width=250,sidebarSearchForm(textId="searchText", buttonId ="searchButton", label="Search..."),sidebarMenu(
+sidebar<-dashboardSidebar(width=250,sidebarSearchForm(textId="searchText", buttonId ="searchButton", label="Search..."),
+sidebarMenu(id="navigation",
     menuItem("Home", tabName ="Home", icon=icon("home")), 
     menuItem("Participants", tabName = "Participants", icon=icon("users")), 
     menuItem("Baseline Characteristics", tabName = "Baseline_Characteristics", icon=icon("clipboard-list")), 
@@ -28,9 +29,9 @@ body<-dashboardBody(use_theme(dashboard_theme), fluidRow(infoBox("Men", value="7
                               font-family: "Georgia", Times, "Times New Roman", serif;
                               font-weight: bold;
                               font-size:32px;}'))),
-    tabItems(tabItem(tabName = "Home",
-                     fluidRow(box(title = "Proportion of Participants in Trial",background="teal", solidHeader=TRUE,width = 7, plotOutput("Proportion_of_Participants"), height=350)),
-    box(title="Select Patients Age:", sliderInput("slider","Age range:", min=21, max=90, value=45))
+    tabItems(tabItem(tabName = "Home",h2("Welcome to The Digoxin Trial Dataset app"), p("Welcome to the Digoxin Trial dataset! Here the Digoixn Trial can be explored along with the participant's baseline characteristics. The participants characteristics can be compared and the outcomes of the Digoxin Trial explored."),
+                     fluidRow(box(title = "Proportion of Participants in Trial",background="teal", solidHeader=TRUE,width = 7, plotOutput("Proportion_of_Participants"), height=500)),
+    box(title="Select Patients Age:", sliderInput("slider","Age range:", min=21, max=90, value=c(30-40)))
 ), 
 tabItem(tabName = "Participants", h2("Participants of the Trial Information")), 
 tabItem(tabName = "Baseline_Characteristics", h2("Baseline Characteristics content")),
