@@ -2,6 +2,9 @@
 
 library(shiny)
 library(shinydashboard)
+library(ggplot2)
+
+
 
 server<- function(input, output){
   output$progressBox <- renderInfoBox({
