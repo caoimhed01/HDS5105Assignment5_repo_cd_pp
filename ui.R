@@ -30,17 +30,13 @@ body<-dashboardBody(use_theme(dashboard_theme), fluidRow(infoBox("Men", value="7
                               font-weight: bold;
                               font-size:32px;}'))),
 tabItems(tabItem(tabName = "Home",
-                 h2("Welcome to The Digoxin Trial Dataset app"), p("Welcome to the Digoxin Trial dataset! Here the Digoixn Trial can be explored along with the participant's baseline characteristics. The participants characteristics can be compared and the outcomes of the Digoxin Trial explored."),
-                     fluidRow(box(title = "Proportion of Participants in Trial",background="teal", solidHeader=TRUE,width = 7, plotOutput("Proportion_of_Participants"), height=500)),
-    box(title="Select Patients Age:", sliderInput("slider","Age range:", min=21, max=90, value=c(30-40))),
-    tabItems(tabItem(tabName = "Home",
-                     fluidRow(box(title = "Proportion of Participants in Trial",background="teal", solidHeader=TRUE,width = 7, plotOutput("Proportion_of_Participants"), height= 400)),
-    box(title="Select Patients Age:", sliderInput("slider","Age range:", min=21, max=90, value=45))
-), 
+                 h2("Welcome to The Digoxin Trial Dataset Homepage."), p("Here the Digoixn Trial can be explored along with the participant's baseline characteristics. The participants characteristics can be compared and the outcomes of the Digoxin Trial explored."),
+                     fluidRow(box(title = "About the Digoxin Trial", background="teal", solidHeader=TRUE,width = 7, p("Participants were randmoly assigned to received Digoxin or Placebo treatment. The proportion of patient's in both groups is visualised above."), plotOutput("Proportion_of_Participants"), height=500)),
+    box(title="Select Patients Age:", sliderInput("slider","Age range:", min=21, max=90, value=c(30-40))), 
 tabItem(tabName = "Participants", h2("Participants of the Trial Information")), 
 tabItem(tabName = "Baseline_Characteristics", h2("Baseline Characteristics content")),
 tabItem(tabName= "Understanding_the_data", h2("Understanding the data")),
 tabItem(tabName = "comparing_characteristics", h2("Comparing Characteristics")), 
-tabItem(tabName = "patient_outcomes", h2("Patient Outcomes"))))))
+tabItem(tabName = "patient_outcomes", h2("Patient Outcomes")))))
 
 ui <- dashboardPage(dashboardHeader(title = "Digoxin Trial", titleWidth = 250),sidebar, body)
