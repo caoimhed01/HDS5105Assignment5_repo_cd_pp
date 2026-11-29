@@ -30,9 +30,9 @@ body<-dashboardBody(fluidRow(infoBox("Men", value="70%", icon=icon("mars"), fill
 ), 
 tabItem(tabName = "Participants", h2("Participants of the Trial Information")), 
 tabItem(tabName = "Baseline_Characteristics", h2("Baseline Characteristics content")),
-tabItem(tabName= "Understanding_the_data", h2("Understanding_the_data")),
-tabItem(tabName = "comparing_characteristics", h2("comparing_characteristics")), 
-tabItem(tabName = "patient_outcomes", h2("patient_outcomes"))))
+tabItem(tabName= "Understanding_the_data", h2("Understanding the data")),
+tabItem(tabName = "comparing_characteristics", h2("Comparing Characteristics")), 
+tabItem(tabName = "patient_outcomes", h2("Patient Outcomes"))))
 
 ui <- dashboardPage(skin="black",
               dashboardHeader(title = "Digoxin Trial", titleWidth = 250),sidebar, body)
