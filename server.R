@@ -8,16 +8,53 @@ library(tidyr)
 
 dig.df <- read.csv("DIG-1.csv")
 
-
-### Server Home Page  -
-
 dig.df$TRTMT <- factor(dig.df$TRTMT,
                        levels = c(0, 1),
                        labels = c("Placebo", "Treatment")) 
 
+dig.df$SEX<-factor(dig.df$SEX,
+                   levels = c(1, 2 ), 
+                   labels = c("Male", "Female"))
+
+dig.df$RACE <-factor(dig.df$RACE, 
+                     levels=c(1, 2), 
+                     labels = c("White", "Nonwhite"))
+
+dig.df$HYPERTEN<- factor(dig.df$HYPERTEN, 
+                         levels=c(0,1), 
+                         labels=c("No", "Yes"))
+dig.df$CVD<- factor(dig.df$CVD, 
+                    levels=c(0,1), 
+                    labels=c("No", "Yes"))
+dig.df$WHF<- factor(dig.df$WHF, 
+                    levels=c(0,1), 
+                    labels=c("No", "Yes"))
+dig.df$DIG<- factor(dig.df$DIG, 
+                    levels=c(0,1), 
+                    labels=c("No", "Yes"))
+dig.df$HOSP<- factor(dig.df$HOSP, 
+                     levels=c(0,1), 
+                     labels=c("No", "Yes"))
+
+dig.df$DEATH<-factor(dig.df$DEATH, 
+                     levels=c(0,1), 
+                     labels=c("Alive", "Death"))
+
+dig.df<-dig.df%>%
+  mutate(ID=as.character(ID), TRTMT=as.factor(TRTMT), 
+        AGE= as.numeric(AGE), RACE=as.factor(RACE), SEX= as.factor(SEX), 
+        BMI= as.numeric(BMI), KLEVEL=as.numeric(KLEVEL), 
+        CREAT=as.numeric(CREAT), DIABP=as.numeric(DIABP), 
+        SYSBP=as.numeric(SYSBP), HYPERTEN=as.factor(HYPERTEN), 
+        CVD=as.factor(CVD), WHF= as.factor(WHF), DIG=as.factor(DIG), 
+        HOSP=as.factor(HOSP), HOSPDAYS=as.numeric(HOSPDAYS), 
+        DEATH=as.factor(DEATH), DEATHDAY=as.numeric(DEATHDAY))
+### Server Home Page  -
+
+
 function(input, output){
   output$Proportion_of_Participants <- renderPlot({
-    ggplot(dig.df, aes(x=factor(TRTMT)))+
+    ggplot(dig.df, aes(x=TRTMT))+
       geom_bar(aes(y = after_stat(prop), group = 1), fill = c("cyan3", "cyan4"))+
       scale_y_continuous(labels = scales::label_percent()) +
       labs(x = "Treatment group", y = "Percentage of Participants")+
@@ -63,7 +100,13 @@ output$digoxinBox <- renderInfoBox({
 
 ### Participants Page Server -Caoimhe
 
+output$agePlot<- renderPlot({
+  ggplot(dig.df,aes(x=factor(TRTMT),y=AGE, fill=factor(TRTMT)))+geom_boxplot()+labs(x="Treatment Group", y="Years", fill="Treatment Group")+scale_fill_manual(values=c("darkturquoise", "cadetblue"))
+})
 
+output$sexPlot<- renderPlot({
+  ggplot(dig.df, mapping=aes(x=factor(TRTMT), fill=SEX))+geom_bar(alpha=1, position="dodge")+labs(x="treatment group", y="patients sex")+scale_fill_manual(values=c("darkblue", "lightpink"))+theme_classic()
+})
 
 ### Baseline Characteristics Page Server -Pietro
 
