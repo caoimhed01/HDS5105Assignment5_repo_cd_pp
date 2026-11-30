@@ -120,6 +120,11 @@ output$racePlot<-renderPlotly({
  race_plottt<- ggplot(dig.df,mapping=aes(x=TRTMT, fill=RACE))+geom_bar(alpha=1, position="dodge")+labs(x="Treatment group", y="race")+scale_fill_manual(values=c("navy", "grey"))+theme_minimal()
 ggplotly(race_plottt)
 })
+
+output$bmiPlot<- renderPlotly({
+  bmi_plot<-ggplot(dig.df, aes(x=TRTMT, fill=TRTMT,y=BMI ))+geom_boxplot()+labs(x="Treatment Group", y="BMI")+theme_classic()+scale_fill_manual(values=c("deepskyblue", "magenta"))
+ggplotly(bmi_plot)
+})
 ### Baseline Characteristics Page Server -Pietro
 
 output$clinicalPlot <- renderPlot({
