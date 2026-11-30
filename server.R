@@ -3,10 +3,22 @@
 library(shiny)
 library(shinydashboard)
 library(ggplot2)
+library(plotly)
 library(dplyr)
 library(tidyr)
 
 dig.df <- read.csv("DIG-1.csv")
+
+dig.df<-dig.df%>%
+  mutate(ID=as.character(ID), TRTMT=as.factor(TRTMT), 
+         AGE= as.numeric(AGE), RACE=as.factor(RACE), SEX= as.factor(SEX), 
+         BMI= as.numeric(BMI), KLEVEL=as.numeric(KLEVEL), 
+         CREAT=as.numeric(CREAT), DIABP=as.numeric(DIABP), 
+         SYSBP=as.numeric(SYSBP), HYPERTEN=as.factor(HYPERTEN), 
+         CVD=as.factor(CVD), WHF= as.factor(WHF), DIG=as.factor(DIG), 
+         HOSP=as.factor(HOSP), HOSPDAYS=as.numeric(HOSPDAYS), 
+         DEATH=as.factor(DEATH), DEATHDAY=as.numeric(DEATHDAY))
+
 
 dig.df$TRTMT <- factor(dig.df$TRTMT,
                        levels = c(0, 1),
@@ -40,25 +52,18 @@ dig.df$DEATH<-factor(dig.df$DEATH,
                      levels=c(0,1), 
                      labels=c("Alive", "Death"))
 
-dig.df<-dig.df%>%
-  mutate(ID=as.character(ID), TRTMT=as.factor(TRTMT), 
-        AGE= as.numeric(AGE), RACE=as.factor(RACE), SEX= as.factor(SEX), 
-        BMI= as.numeric(BMI), KLEVEL=as.numeric(KLEVEL), 
-        CREAT=as.numeric(CREAT), DIABP=as.numeric(DIABP), 
-        SYSBP=as.numeric(SYSBP), HYPERTEN=as.factor(HYPERTEN), 
-        CVD=as.factor(CVD), WHF= as.factor(WHF), DIG=as.factor(DIG), 
-        HOSP=as.factor(HOSP), HOSPDAYS=as.numeric(HOSPDAYS), 
-        DEATH=as.factor(DEATH), DEATHDAY=as.numeric(DEATHDAY))
+
 ### Server Home Page  -
 
 
 function(input, output){
-  output$Proportion_of_Participants <- renderPlot({
-    ggplot(dig.df, aes(x=TRTMT))+
+  output$Proportion_of_Participants <- renderPlotly({
+    homepageplot<-ggplot(dig.df, aes(x=TRTMT))+
       geom_bar(aes(y = after_stat(prop), group = 1), fill = c("cyan3", "cyan4"))+
       scale_y_continuous(labels = scales::label_percent()) +
       labs(x = "Treatment group", y = "Percentage of Participants")+
       theme_minimal()
+    ggplotly(homepageplot)
   })
 
 
@@ -100,14 +105,21 @@ output$digoxinBox <- renderInfoBox({
 
 ### Participants Page Server -Caoimhe
 
-output$agePlot<- renderPlot({
-  ggplot(dig.df,aes(x=factor(TRTMT),y=AGE, fill=factor(TRTMT)))+geom_boxplot()+labs(x="Treatment Group", y="Years", fill="Treatment Group")+scale_fill_manual(values=c("darkturquoise", "cadetblue"))
+output$agePlot<- renderPlotly({
+  age_plot<-ggplot(dig.df,aes(x=AGE, fill=TRTMT))+geom_histogram(binwidth=5, alpha=1)+labs(x="Years", y="Number of Participants", fill="Treatment Group")+scale_fill_manual(values=c("darkturquoise", "cadetblue"))
+ggplotly(age_plot)
 })
 
-output$sexPlot<- renderPlot({
-  ggplot(dig.df, mapping=aes(x=factor(TRTMT), fill=SEX))+geom_bar(alpha=1, position="dodge")+labs(x="treatment group", y="patients sex")+scale_fill_manual(values=c("darkblue", "lightpink"))+theme_classic()
+output$sexPlot<- renderPlotly({
+  sex_plot<-ggplot(dig.df, mapping=aes(x=TRTMT, fill=SEX))+geom_bar(alpha=1, position="dodge")+labs(x="treatment group", y="patients sex")+scale_fill_manual(values=c("darkblue", "lightpink"))+theme_classic()
+ggplotly(sex_plot)
 })
 
+
+output$racePlot<-renderPlotly({
+ race_plottt<- ggplot(dig.df,mapping=aes(x=TRTMT, fill=RACE))+geom_bar(alpha=1, position="dodge")+labs(x="Treatment group", y="race")+scale_fill_manual(values=c("navy", "grey"))+theme_minimal()
+ggplotly(race_plottt)
+})
 ### Baseline Characteristics Page Server -Pietro
 
 output$clinicalPlot <- renderPlot({

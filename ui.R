@@ -38,19 +38,19 @@ On this app the data from the DIG trial can be explored specifically the outcome
                  fluidRow(infoBox("Total Participants in the Trial", nrow(dig.df), icon=icon("users-rays"), width=6, color="black")),
 fluidRow(column(width=8,box(title = "About the Digoxin Trial", background="light-blue", solidHeader=TRUE,width = NULL, 
             p("Participants were randmoly assigned to received Digoxin or Placebo treatment. The percentage of patient's in both groups is visualised."), 
-            plotOutput("Proportion_of_Participants"), height=550)),
+            plotlyOutput("Proportion_of_Participants"), height=550)),
 column(width=4,box(width=NULL, title="Select Patients Age:", sliderInput("slider","Age range:", min=21, max=90, value=c(30,40))), 
        infoBoxOutput("digoxinBox", width=12), infoBoxOutput("placeboBox", width=12)))), 
 
 
-###participants demographics in the trial -caoimhe#######
+###participants demographics in the trial -caoimhe###
 tabItem(tabName = "Participants", 
         h2("Participants of the Trial Information Page"), p("At the start of the DIG trial baseline measurements were taken from the participants, here you can explore the participants demographic measurements. The participants demographics include: Age, Sex, Race and BMI."),
         fluidRow(tabBox(width=12, 
-            tabPanel("Participants Age", h3("Age distribution in both treatment groups"), plotOutput("agePlot")), 
-            tabPanel("Participants Gender", h3("Gender distribution in the treatment groups"), plotOutput("sexPlot")), 
-            tabPanel("Participants Race", h3("Race distribution in the treatment groups"), plotOutput("racePlot")), 
-            tabPanel("Participants BMI", h3("BMI distribution in both treatment groups"), plotOutput("bmiPlot"))))), 
+            tabPanel("Participants Age", h3("Age distribution in both treatment groups"), plotlyOutput("agePlot")), 
+            tabPanel("Participants Gender", h3("Gender distribution in the treatment groups"), plotlyOutput("sexPlot")), 
+            tabPanel("Participants Race", h3("Race distribution in the treatment groups"), plotlyOutput("racePlot")), 
+            tabPanel("Participants BMI", h3("BMI distribution in both treatment groups"), plotlyOutput("bmiPlot"))))), 
 
 ### Baseline Characteristics UI Page -Pietro
 tabItem(tabName = "Baseline_Characteristics", 
