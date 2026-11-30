@@ -48,7 +48,7 @@ tabItem(tabName = "Baseline_Characteristics",
                   tabPanel("Heart Health and Measurements", selectInput("clinicalVariable", "Select a measurement:", choices = c("Systolic blod pressure (mmHg)" = "SYSBP", "Diastolic blod pressure (mmHg)" = "DIABP", "Serum creatinine (mg/dL)" = "CREAT", "Heart Rate (beats/min)" = "HEARTRTE" )) ,plotOutput("clinicalPlot"), 
                            h3("NHYA Functional Class"), plotOutput("nyhaPlot")),
                   tabPanel("Signs and Symptoms", plotOutput("symptomsPlot")),
-                  tabPanel("Medical History", plotOutput("medicalHistoryPlot")),
+                  tabPanel("Medical History", h3("Medical History Overview"), selectInput("HistoryTreatment", "Select treatment group:", choices = c("All participants" = "All", "Placebo"= "Placebo", "Digoxin" = "Treatment")), plotOutput("history_plot"), h3("Diabetes and Hypertension"), plotOutput("medicalHistoryPlot")),
                   tabPanel("Medication Use", plotOutput("medicationPlot")))),
 
 

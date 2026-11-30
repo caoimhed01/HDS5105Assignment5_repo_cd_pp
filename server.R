@@ -4,6 +4,7 @@ library(shiny)
 library(shinydashboard)
 library(ggplot2)
 library(dplyr)
+library(tidyr)
 
 dig.df <- read.csv("DIG-1.csv")
 
@@ -99,6 +100,38 @@ output$medicalHistoryPlot <- renderPlot({
     theme_minimal()
 })
 
+
+output$history_plot <- renderPlot({
+  medhistory.df <- dig.df
+  
+  if(input$HistoryTreatment != "All"){
+    medhistory.df <- medhistory.df%>%
+      filter(TRTMT == input$HistoryTreatment)
+    
+  }
+  medhistory.df <- medhistory.df %>%
+    select(PREVMI, ANGINA, DIABETES, HYPERTEN)%>%
+    pivot_longer(
+      cols = everything(),
+      names_to = "condition",
+      values_to = "status"
+    )%>%
+    filter(status %in% c(0,1))%>%
+    group_by(condition)%>%
+    summarise(percentage = sum(status == 1)/n() *100, .groups = "drop")%>%
+    mutate(condition = factor(condition, levels = c("PREVMI", "ANGINA" , "DIABETES", "HYPERTEN"),
+                               labels = c("Previous heart attack", "Current angina", "Diabetes", "Hypertension" )))
+  ggplot(medhistory.df, aes(x = percentage, y = reorder(condition, percentage)))+
+    geom_col(fill = "#81A1C1", colour = "white")+
+    labs(x= "Percentage of participants with condition (%)",
+         y = NULL,
+         title= "Medical History at Baseline")+
+    theme_minimal()
+
+  
+  
+  }) 
+
 ### Undertsanding the Data Page Server -Caoimhe
 
 
@@ -106,7 +139,7 @@ output$medicalHistoryPlot <- renderPlot({
 ### Comparing Characteristics Page Server  -Pietro
 
 
-### Patient Outcome Server Page  -
+### Patient Outcome Server Page  - Caoimhe
 
 
 }
