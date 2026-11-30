@@ -138,6 +138,51 @@ output$symptomsPlot <- renderPlot({
 }
 )
 
+
+output$medCombCount <- renderInfoBox({
+  selected <-input$select_meds
+  if(length(selected) == 0){
+    return(infoBox(title = "Medication Combination",
+                   value = "Select at least one Medication",
+                   icon = icon("pills")))
+  }
+  diff_meds <- c("DIURETK", "DIURET", "ACEINHIB", "NITRATES", "HYDRAL", "VASOD")
+  med_patients <- dig.df
+  for(med in diff_meds){
+    if(med %in% selected){
+      med_patients <- med_patients%>%
+        filter(.data[[med]] == 1)}
+    else{ med_patients <- med_patients%>%
+      filter(.data[[med]] == 0)
+    }
+    }
+  
+  
+  percentage <- nrow(med_patients) / nrow(dig.df) *100
+  
+  infoBox(title = "Exact medication combination", value = nrow(med_patients), subtitle = paste0(round(percentage, 1), "% of all participants"),
+          icon =icon("pills"), color = "light-blue")
+})
+
+output$medicationPlot <- renderPlot({
+  
+  meds.df <- dig.df%>%
+    select(DIURETK, DIURET, ACEINHIB, NITRATES, HYDRAL, VASOD)%>%
+    pivot_longer(
+      cols = everything(),
+      names_to = "medication",
+      values_to = "status")%>%
+    filter(status %in% c(0,1))%>%
+    group_by(medication)%>%
+    summarise(percentage = sum(status == 1) / n() *100, .group = "drop")%>%
+    mutate(medication = factor(medication, levels = c("DIURETK", "DIURET", "ACEINHIB", "NITRATES", "HYDRAL", "VASOD"),
+                               labels = c("Potassium-sparing diuretics", "Other diuretics" , "ACE inhibitors", "Nitrates", "Hydralazine", "Other vasodilators")))
+    ggplot(meds.df, aes(x = percentage, y = reorder(medication, percentage)))+
+      geom_col(fill = "#81A1C1", colour = "white")+
+      labs(x= "Percentage of Participants using medication(%)", y = NULL,
+           title= "Medication Use at Baseline")+
+      theme_minimal()
+})
 ### Undertsanding the Data Page Server -Caoimhe
 
 

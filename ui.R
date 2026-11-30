@@ -49,7 +49,7 @@ tabItem(tabName = "Baseline_Characteristics",
                            h3("NHYA Functional Class"), plotOutput("nyhaPlot")),
                   tabPanel("Signs and Symptoms", h3("Signs and Symptoms at Baseline"),p("Here the signs and symptoms recorded when the participants enetered the trial can be explored"), selectInput("symptoms_selection", "Select a sign or symptom:", choices = c("Shortness of breath at rest" = "RESTDYS", "Shortness of breath during activity" = "EXERTDYS", "Activity limitations" = "ACTLIMIT", "Peripherical swelling" = "PEDEMA", "Pulmonary crackles" = "RALES", "Elevated jugular venous pressure" = "ELEVJVP", "Additional heart sound(S3)" = "S3", "Pulmonary congestion" = "PULCONG" )), plotOutput("symptomsPlot")),
                   tabPanel("Medical History", h3("Medical History Overview"), selectInput("HistoryTreatment", "Select treatment group:", choices = c("All participants" = "All", "Placebo"= "Placebo", "Digoxin" = "Treatment")), plotOutput("history_plot"), h3("Diabetes and Hypertension"), plotOutput("medicalHistoryPlot")),
-                  tabPanel("Medication Use", plotOutput("medicationPlot"))))),
+                  tabPanel("Medication Use", h3("Medication Combinations"), p("Select medications to see how many participants took exactly that combination."), checkboxGroupInput("select_meds", "Select medications:", choices = c("Potassium-sparing diuretics" = "DIURETK", "Other diuretics" = "DIURET", "ACE inhibitors" = "ACEINHIB", "Nitrates" = "NITRATES", "Hydralazine" = "HYDRAL", "Other vasodilators" = "VASOD")),infoBoxOutput("medCombCount", width = 12),plotOutput("medicationPlot"))))),
 
 
 
