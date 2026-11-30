@@ -8,6 +8,7 @@ library(shinythemes)
 library(bslib)
 library(ggplot2)
 library(shinydashboard)
+library(plotly)
 
 dig.df <- read.csv("DIG-1.csv")
 
@@ -65,7 +66,10 @@ tabItem(tabName = "Baseline_Characteristics",
 
 
 tabItem(tabName= "Understanding_the_data", h2("Understanding the data")),
-tabItem(tabName = "comparing_characteristics", h2("Comparing Characteristics")), 
+tabItem(tabName = "comparing_characteristics", h2("Comparing Characteristics"), p("Here you can compare different characteristics of participants in the trial."),
+        fluidRow(tabBox(width = 12, 
+                        tabPanel("Measurentment", selectInput("x_axis", "Select first measurement:", choices = c("Age" = "AGE","BMI" = "BMI", "Systolic blood pressure" = "SYSBP", "DIastolic blood pressure" = "DIABP", "Heart rate" = "HEARTRTE", "Serum creatinine" = "CREAT")),
+                                  selectInput("y_axis", "Select second measurement:", choices = c("Age" = "AGE","BMI" = "BMI", "Systolic blood pressure" = "SYSBP", "DIastolic blood pressure" = "DIABP", "Heart rate" = "HEARTRTE", "Serum creatinine" = "CREAT")), plotOutput("comp_characteristics"))))), 
 tabItem(tabName = "patient_outcomes", h2("Patient Outcomes"))))
 
 ui <- dashboardPage(dashboardHeader(title = "Digoxin Trial", titleWidth = 250),sidebar, body)
