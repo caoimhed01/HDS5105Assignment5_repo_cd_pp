@@ -1,5 +1,7 @@
 #HDS5105 SERVER###test
 
+
+
 library(shiny)
 library(shinydashboard)
 library(ggplot2)
@@ -14,7 +16,7 @@ dig.df<-dig.df%>%
          AGE= as.numeric(AGE), RACE=as.factor(RACE), SEX= as.factor(SEX), 
          BMI= as.numeric(BMI), KLEVEL=as.numeric(KLEVEL), 
          CREAT=as.numeric(CREAT), DIABP=as.numeric(DIABP), 
-         SYSBP=as.numeric(SYSBP), HYPERTEN=as.factor(HYPERTEN), 
+         SYSBP=as.numeric(SYSBP), 
          CVD=as.factor(CVD), WHF= as.factor(WHF), DIG=as.factor(DIG), 
          HOSP=as.factor(HOSP), HOSPDAYS=as.numeric(HOSPDAYS), 
          DEATH=as.factor(DEATH), DEATHDAY=as.numeric(DEATHDAY))
@@ -32,9 +34,6 @@ dig.df$RACE <-factor(dig.df$RACE,
                      levels=c(1, 2), 
                      labels = c("White", "Nonwhite"))
 
-dig.df$HYPERTEN<- factor(dig.df$HYPERTEN, 
-                         levels=c(0,1), 
-                         labels=c("No", "Yes"))
 dig.df$CVD<- factor(dig.df$CVD, 
                     levels=c(0,1), 
                     labels=c("No", "Yes"))
@@ -234,7 +233,7 @@ output$medicationPlot <- renderPlot({
       values_to = "status")%>%
     filter(status %in% c(0,1))%>%
     group_by(medication)%>%
-    summarise(percentage = sum(status == 1) / n() *100, .group = "drop")%>%
+    summarise(percentage = sum(status == 1) / n() *100, .groups = "drop")%>%
     mutate(medication = factor(medication, levels = c("DIURETK", "DIURET", "ACEINHIB", "NITRATES", "HYDRAL", "VASOD"),
                                labels = c("Potassium-sparing diuretics", "Other diuretics" , "ACE inhibitors", "Nitrates", "Hydralazine", "Other vasodilators")))
     ggplot(meds.df, aes(x = percentage, y = reorder(medication, percentage)))+
