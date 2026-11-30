@@ -9,9 +9,9 @@ library(bslib)
 library(ggplot2)
 library(shinydashboard)
 
-##checking edits are up to date##
 
-#start on UI#
+
+##start on UI#caoimhe##
 dashboard_theme<- create_theme(adminlte_color(light_blue="#434C5E"), 
                                adminlte_sidebar(width="250px", dark_bg = "#D8DEE9", dark_hover_bg = "#81A1C1", dark_color = "#2E3440"), adminlte_global(content_bg = "#FFF", box_bg = "#D8DEE9", info_box_bg="#D8DEE9"))
 
@@ -30,10 +30,10 @@ body<-dashboardBody(use_theme(dashboard_theme),
                               font-family: "Georgia", Times, "Times New Roman", serif;
                               font-weight: bold;
                               font-size:32px;}'))),
-### Home Ui Page -Caoimhe
+    ### Home Ui Page -Caoimhe##
 tabItems(tabItem(tabName = "Home",
                  h2("Welcome to The Digoxin Trial Dataset Homepage."), p("Here the Digoixn Trial can be explored in terms of the percentage of patients in the Digoxin and Placebo groups. Below you can select an age range and visualise the percentage of patients in the trial."),
-                 fluidRow(infoBoxOutput("totalParticipantsBox", width=12)),
+                 fluidRow(infoBox("Total Participants in the Trial", 6800, icon=icon("users-rays"), width=12)),
 fluidRow(column(width=8,box(title = "About the Digoxin Trial", background="light-blue", solidHeader=TRUE,width = NULL, 
             p("Participants were randmoly assigned to received Digoxin or Placebo treatment. The percentage of patient's in both groups is visualised."), 
             plotOutput("Proportion_of_Participants"), height=550)),
