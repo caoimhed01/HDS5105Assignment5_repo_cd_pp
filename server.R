@@ -128,9 +128,15 @@ output$history_plot <- renderPlot({
          title= "Medical History at Baseline")+
     theme_minimal()
 
-  
-  
   }) 
+
+output$symptomsPlot <- renderPlot({
+  ggplot(dig.df, aes(y = factor(.data[[input$symptoms_selection]])))+
+    geom_bar(fill = "#81A1C1", colour = "white") +
+    labs(x = "Number of Participants", y = NULL)+
+    theme_minimal()
+}
+)
 
 ### Undertsanding the Data Page Server -Caoimhe
 

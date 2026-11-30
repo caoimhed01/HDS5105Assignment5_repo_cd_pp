@@ -47,14 +47,14 @@ tabItem(tabName = "Baseline_Characteristics",
   fluidRow(tabBox(width = 12, 
                   tabPanel("Heart Health and Measurements", selectInput("clinicalVariable", "Select a measurement:", choices = c("Systolic blod pressure (mmHg)" = "SYSBP", "Diastolic blod pressure (mmHg)" = "DIABP", "Serum creatinine (mg/dL)" = "CREAT", "Heart Rate (beats/min)" = "HEARTRTE" )) ,plotOutput("clinicalPlot"), 
                            h3("NHYA Functional Class"), plotOutput("nyhaPlot")),
-                  tabPanel("Signs and Symptoms", plotOutput("symptomsPlot")),
+                  tabPanel("Signs and Symptoms", h3("Signs and Symptoms at Baseline"),p("Here the signs and symptoms recorded when the participants enetered the trial can be explored"), selectInput("symptoms_selection", "Select a sign or symptom:", choices = c("Shortness of breath at rest" = "RESTDYS", "Shortness of breath during activity" = "EXERTDYS", "Activity limitations" = "ACTLIMIT", "Peripherical swelling" = "PEDEMA", "Pulmonary crackles" = "RALES", "Elevated jugular venous pressure" = "ELEVJVP", "Additional heart sound(S3)" = "S3", "Pulmonary congestion" = "PULCONG" )), plotOutput("symptomsPlot")),
                   tabPanel("Medical History", h3("Medical History Overview"), selectInput("HistoryTreatment", "Select treatment group:", choices = c("All participants" = "All", "Placebo"= "Placebo", "Digoxin" = "Treatment")), plotOutput("history_plot"), h3("Diabetes and Hypertension"), plotOutput("medicalHistoryPlot")),
-                  tabPanel("Medication Use", plotOutput("medicationPlot")))),
+                  tabPanel("Medication Use", plotOutput("medicationPlot"))))),
 
 
 
 tabItem(tabName= "Understanding_the_data", h2("Understanding the data")),
 tabItem(tabName = "comparing_characteristics", h2("Comparing Characteristics")), 
-tabItem(tabName = "patient_outcomes", h2("Patient Outcomes")))))
+tabItem(tabName = "patient_outcomes", h2("Patient Outcomes"))))
 
 ui <- dashboardPage(dashboardHeader(title = "Digoxin Trial", titleWidth = 250),sidebar, body)
