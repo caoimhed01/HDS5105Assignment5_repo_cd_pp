@@ -1,6 +1,6 @@
-##this is for the ui##test##############
+##this is for the ui##
 
-#packages required installed and loaded 
+#packages required installed and loaded# 
 
 library(fresh)
 library(shiny)
@@ -10,13 +10,15 @@ library(ggplot2)
 library(shinydashboard)
 library(plotly)
 
-dig.df <- read.csv("DIG-1.csv")
+
 
 ##start on UI#caoimhe##
+
+##dashboard##
 dashboard_theme<- create_theme(adminlte_color(light_blue="#434C5E"), 
                                adminlte_sidebar(width="250px", dark_bg = "#D8DEE9", dark_hover_bg = "#81A1C1", dark_color = "#2E3440"), adminlte_global(content_bg = "#FFF", box_bg = "#D8DEE9", info_box_bg="#D8DEE9"))
 
-
+##sidebar##
 sidebar<-dashboardSidebar(width=250,sidebarSearchForm(textId="searchText", buttonId ="searchButton", label="Search..."),
 sidebarMenu(id="navigation",
     menuItem("Home", tabName ="Home", icon=icon("home")), 
@@ -26,12 +28,18 @@ sidebarMenu(id="navigation",
     menuItem("Comparing Characteristics", tabName = "comparing_characteristics", icon=icon("chart-line")),
     menuItem("Patient Ouctomes", tabName = "patient_outcomes", icon=icon("heart-pulse")))
   )
+
+##body##
+
 body<-dashboardBody(use_theme(dashboard_theme), 
     tags$head(tags$style(HTML('.main-header .logo{
                               font-family: "Georgia", Times, "Times New Roman", serif;
                               font-weight: bold;
                               font-size:32px;}'))),
-    ### Home Ui Page -Caoimhe##
+   
+     ### Home Ui Page -Caoimhe##
+#tabs#
+
 tabItems(tabItem(tabName = "Home",
                  h2("Welcome to the DIG Trial!"), p("The Digitalis Investigation Group (DIG) was carried out previously as a multicenter trial with greater than 300 participating centers in the US and Canada. 
 DIG trial was carried out as a randomized and double-blind trial. The trial was carried out in patients to examine the safety and efficacy of using Digoxin as treatment in patients specifically with congestive heart failure in sinus rhythm. 
@@ -45,13 +53,18 @@ column(width=4,box(width=NULL, title="Select Patients Age:", sliderInput("slider
 
 
 ###participants demographics in the trial -caoimhe###
+#first tab participants, plotlys#
 tabItem(tabName = "Participants", 
         h2("Participants of the Trial Information Page"), p("At the start of the DIG trial baseline measurements were taken from the participants, here you can explore the participants demographic measurements. The participants demographics include: Age, Sex, Race and BMI."),
         fluidRow(tabBox(width=12, 
+#participants age plot#
             tabPanel("Participants Age", h3("Age distribution in both treatment groups"), plotlyOutput("agePlot")), 
-            tabPanel("Participants Gender", h3("Gender distribution in the treatment groups"), plotlyOutput("sexPlot")), 
-            tabPanel("Participants Race", h3("Race distribution in the treatment groups"), plotlyOutput("racePlot")), 
-            tabPanel("Participants BMI", h3("BMI distribution in both treatment groups"), plotlyOutput("bmiPlot"))))), 
+#participants sex plot#
+tabPanel("Participants Sex", h3("Sex distribution in the treatment groups"), plotlyOutput("sexPlot")), 
+#participants race plot#
+tabPanel("Participants Race", h3("Race distribution in the treatment groups"), plotlyOutput("racePlot")), 
+#participants bmi plot#
+tabPanel("Participants BMI", h3("BMI distribution in both treatment groups"), plotlyOutput("bmiPlot"))))), 
 
 ### Baseline Characteristics UI Page -Pietro
 tabItem(tabName = "Baseline_Characteristics", 

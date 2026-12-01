@@ -1,6 +1,6 @@
 #HDS5105 SERVER###test
 
-
+###load libraries###
 
 library(shiny)
 library(shinydashboard)
@@ -9,7 +9,11 @@ library(plotly)
 library(dplyr)
 library(tidyr)
 
+#read df#
+
 dig.df <- read.csv("DIG-1.csv")
+
+##converting into relevant data types##
 
 dig.df<-dig.df%>%
   mutate(ID=as.character(ID), TRTMT=as.factor(TRTMT), 
@@ -21,6 +25,7 @@ dig.df<-dig.df%>%
          HOSP=as.factor(HOSP), HOSPDAYS=as.numeric(HOSPDAYS), 
          DEATH=as.factor(DEATH), DEATHDAY=as.numeric(DEATHDAY))
 
+##label factor variables appropriately##
 
 dig.df$TRTMT <- factor(dig.df$TRTMT,
                        levels = c(0, 1),
@@ -60,23 +65,24 @@ variable_labels <- c(AGE = "Age (years)", BMI = "BMI (kg/m²)",
                      DIABETES = "Diabetes", HYPERTEN = "Hypertension",
                      FUNCTCLS = "NYHA Functional Class", TRTMT = " Treatment Group")
 
-### Server Home Page  -
-
+### Server Home Page  -Pietro##
+##plot for homepage ##
 
 function(input, output){
   output$Proportion_of_Participants <- renderPlotly({
     homepageplot<-ggplot(dig.df, aes(x=TRTMT))+
       geom_bar(aes(y = after_stat(prop), group = 1), fill = c("cyan3", "cyan4"))+
       scale_y_continuous(labels = scales::label_percent()) +
-      labs(x = "Treatment group", y = "Percentage of Participants")+
+      labs(x = "Treatment group", y = "% of Participantsc in Treatment Groups")+
       theme_minimal()
     ggplotly(homepageplot)
   })
 
-
+##slider for homepage##
 age_range <- reactive({ 
   subset(dig.df, AGE >= input$slider[1] & AGE <= input$slider[2])
 })
+##placebo info box##
 
 output$placeboBox <- renderInfoBox({
   
@@ -93,6 +99,8 @@ output$placeboBox <- renderInfoBox({
   
   infoBox( title = "Placebo", value = percentage, icon = icon("users"), color = "blue" ,fill = T)
 })
+
+##digoxin info box##
 
 output$digoxinBox <- renderInfoBox({
   
@@ -111,25 +119,26 @@ output$digoxinBox <- renderInfoBox({
 })
 
 ### Participants Page Server -Caoimhe
-
+##age plotly##
 output$agePlot<- renderPlotly({
   age_plot<-ggplot(dig.df,aes(x=AGE, fill=TRTMT))+geom_histogram(binwidth=5, alpha=1)+labs(x="Years", y="Number of Participants", fill="Treatment Group")+scale_fill_manual(values=c("darkturquoise", "cadetblue"))
 ggplotly(age_plot)
 })
 
+##sex plotly##
 output$sexPlot<- renderPlotly({
-  sex_plot<-ggplot(dig.df, mapping=aes(x=TRTMT, fill=SEX))+geom_bar(alpha=1, position="dodge")+labs(x="treatment group", y="patients sex")+scale_fill_manual(values=c("darkblue", "lightpink"))+theme_classic()
+  sex_plot<-ggplot(dig.df, mapping=aes(x=TRTMT, fill=SEX))+geom_bar(alpha=1, position="dodge")+labs(x="Treatment group", y="Number of Participants", fill="Sex")+scale_fill_manual(values=c("darkblue", "lightpink"))+theme_classic()
 ggplotly(sex_plot)
 })
 
-
+##race plotly##
 output$racePlot<-renderPlotly({
- race_plottt<- ggplot(dig.df,mapping=aes(x=TRTMT, fill=RACE))+geom_bar(alpha=1, position="dodge")+labs(x="Treatment group", y="race")+scale_fill_manual(values=c("navy", "grey"))+theme_minimal()
+ race_plottt<- ggplot(dig.df,mapping=aes(x=TRTMT, fill=RACE))+geom_bar(alpha=1, position="dodge")+labs(x="Treatment group", y="Number of Participants", fill="Race")+scale_fill_manual(values=c("navy", "grey"))+theme_minimal()
 ggplotly(race_plottt)
 })
-
+##bmi plotly##
 output$bmiPlot<- renderPlotly({
-  bmi_plot<-ggplot(dig.df, aes(x=TRTMT, fill=TRTMT,y=BMI ))+geom_boxplot()+labs(x="Treatment Group", y="BMI")+theme_classic()+scale_fill_manual(values=c("deepskyblue", "magenta"))
+  bmi_plot<-ggplot(dig.df, aes(x=TRTMT, fill=TRTMT,y=BMI ))+geom_boxplot()+labs(x="Treatment Group", y="Number of Participants", fill="BMI")+theme_classic()+scale_fill_manual(values=c("deepskyblue", "magenta"))
 ggplotly(bmi_plot)
 })
 
