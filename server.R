@@ -137,10 +137,10 @@ output$nyhaPlot <- renderPlot({
   nyha <- factor(dig.df$FUNCTCLS, levels = c(1,2,3,4), labels = c("I", "II", "III", "IV"),
                  ordered = T)
   
-  ggplot(data.frame(nyha), aes(x = nyha))+
+  ggplot(data.frame(nyha), aes(y = nyha))+
     geom_bar(fill = "#81A1C1", colour = "white")+
-    scale_x_discrete(drop = F)+
-    labs(x = "NYHA Functional Class", y = "Number of Participants")+
+    scale_y_discrete(drop = F)+
+    labs(x = "Number of Participants", y = "NYHA Functional Class" )+
     theme_minimal()
 })
 
@@ -248,6 +248,34 @@ output$medicationPlot <- renderPlot({
 
 ### Comparing Characteristics Page Server  -Pietro
 
+
+output$comp_scatter <- renderPlot({
+  ggplot(dig.df, aes(x = .data[[input$x_axis]], y = .data[[input$y_axis]]))+
+    geom_point(colour = "#81a1c1", alpha = 0.5)+
+                 labs(x = input$x_axis, y = input$y_axis,
+                      title = "Comparing Measurements")+
+                 theme_minimal()
+                 
+})
+
+output$comp_boxplot <- renderPlot({
+  dig.df %>%
+    filter(KLEVEL < 10)%>%
+    gather(key = "Variable", value= "value", AGE, BMI, KLEVEL, CREAT, DIABP, SYSBP)%>%
+    ggplot(aes(x= TRTMT, y = value, fill = TRTMT)) +
+    geom_boxplot()+
+    facet_wrap(~ Variable, scales = "free_y")+
+    labs(title = "Baseline Characteristics by Treatment Group", x = "Treatment Group", y = "Value") +
+    scale_fill_manual(values = c("green2", "pink3"))
+})
+
+output$char_comp <- renderPlot({
+  ggplot(dig.df, aes(x = factor(.data[[input$char_select]]), y = .data[[input$measurent_select]]))+
+    geom_boxplot(fill = "#81a1c1", colour = "black")+
+    labs(title = "Comparison of Participant Characteristics",
+         x = input$char_select, y = input$measurent_select)+
+    theme_minimal()
+})
 
 ### Patient Outcome Server Page  - Caoimhe
 

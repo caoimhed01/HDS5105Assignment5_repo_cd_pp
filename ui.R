@@ -69,7 +69,10 @@ tabItem(tabName= "Understanding_the_data", h2("Understanding the data")),
 tabItem(tabName = "comparing_characteristics", h2("Comparing Characteristics"), p("Here you can compare different characteristics of participants in the trial."),
         fluidRow(tabBox(width = 12, 
                         tabPanel("Measurentment", selectInput("x_axis", "Select first measurement:", choices = c("Age" = "AGE","BMI" = "BMI", "Systolic blood pressure" = "SYSBP", "DIastolic blood pressure" = "DIABP", "Heart rate" = "HEARTRTE", "Serum creatinine" = "CREAT")),
-                                  selectInput("y_axis", "Select second measurement:", choices = c("Age" = "AGE","BMI" = "BMI", "Systolic blood pressure" = "SYSBP", "DIastolic blood pressure" = "DIABP", "Heart rate" = "HEARTRTE", "Serum creatinine" = "CREAT")), plotOutput("comp_characteristics"))))), 
+                                  selectInput("y_axis", "Select second measurement:", choices = c("Age" = "AGE","BMI" = "BMI", "Systolic blood pressure" = "SYSBP", "DIastolic blood pressure" = "DIABP", "Heart rate" = "HEARTRTE", "Serum creatinine" = "CREAT")), plotOutput("comp_scatter"), plotOutput("comp_boxplot")),
+                        tabPanel("Participant Characteristics", h3("Comparing Participant Characteristics"), p("Here how clinical measurements differ between groups of participants can be explored."),
+                                 selectInput("char_select", "Select a characteristic:", choices = c("Sex" = "SEX", "Diabetes" = "DIABETES", "Hypertension" = "HYPERTEN", "NYHA Functional Class" = "FUNCTCLS")),
+                                 selectInput("measurent_select", "Select a measurement:", choices = c("Age" = "AGE","BMI" = "BMI", "Systolic blood pressure" = "SYSBP", "DIastolic blood pressure" = "DIABP", "Heart rate" = "HEARTRTE", "Serum creatinine" = "CREAT")), plotOutput("char_comp"))))),
 tabItem(tabName = "patient_outcomes", h2("Patient Outcomes"))))
 
 ui <- dashboardPage(dashboardHeader(title = "Digoxin Trial", titleWidth = 250),sidebar, body)
