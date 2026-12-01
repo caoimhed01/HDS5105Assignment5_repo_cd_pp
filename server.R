@@ -52,6 +52,14 @@ dig.df$DEATH<-factor(dig.df$DEATH,
                      labels=c("Alive", "Death"))
 
 
+
+variable_labels <- c(AGE = "Age (years", BMI = "BMI (kg/m²)",
+                     SYSBP = "Systolic Blood Pressure (mmHg)", DIABP = "Diastolic Blood Pressure (mmHg)",
+                     HEARTRTE = "Heart Rate (beats/min)", CREAT = "Serum Creatinine (mg/dL)",
+                     KLEVEL = "Serum Potassium", SEX = "Sex",
+                     DIABETES = "Diabetes", HYPERTEN = "Hypertension",
+                     FUNCTCLS = "NYHA Functional Class", TRTMT = " Treatment Group")
+
 ### Server Home Page  -
 
 
@@ -264,7 +272,7 @@ output$medicationPlot <- renderPlotly({
 output$comp_scatter <- renderPlotly({
   ggplot(dig.df, aes(x = .data[[input$x_axis]], y = .data[[input$y_axis]]))+
     geom_point(colour = "#81a1c1", alpha = 0.5)+
-                 labs(x = input$x_axis, y = input$y_axis,
+                 labs(x = variable_labels[input$x_axis], y = variable_labels[input$y_axis],
                       title = "Comparing Measurements")+
                  theme_minimal()
                  
@@ -298,11 +306,33 @@ output$char_comp <- renderPlot({
     geom_boxplot(colour = "black", na.rm = T)+
     scale_fill_manual(values = c("cyan2", "cyan4", "cyan", "cyan3"))+
     labs(title = "Comparison of Participant Characteristics",
-         x = input$char_select, y = input$measurent_select)+
+         x = variable_labels[input$char_select], y = variable_labels[input$measurent_select])+
     theme_minimal()+
     theme(legend.position ="none")
 })
 
+
+output$cat_comp <- renderPlotly({
+  
+  cat.df<- dig.df%>%
+    mutate(HYPERTEN = factor(HYPERTEN, 
+                             levels=c(0,1), 
+                             labels=c("No", "Yes")),
+           DIABETES = factor(DIABETES, 
+                             levels=c(0,1), 
+                             labels=c("No", "Yes")))
+  cat.df%>%
+    filter(!is.na(.data[[input$cat_x]]),
+           !is.na(.data[[input$cat_y]]))%>%
+    ggplot(aes(x= factor(.data[[input$cat_x]]), fill =factor(.data[[input$cat_y]])))+
+    geom_bar(position = "fill", colour ="white")+
+    scale_y_continuous(labels= scales::label_percent())+
+    scale_fill_manual(values = c("cyan2", "cyan4", "cyan", "cyan3"))+
+    labs(title = "Comparison of Categorical Characteristics",
+         x= variable_labels[input$cat_x], y = "Percentage of Participants",
+         fill = variable_labels[input$cat_y])+
+    theme_minimal()
+})
 
 
 

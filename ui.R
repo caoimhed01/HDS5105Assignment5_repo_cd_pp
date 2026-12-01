@@ -63,16 +63,28 @@ tabItem(tabName = "Baseline_Characteristics",
                   tabPanel("Medical History", h3("Medical History Overview"), selectInput("HistoryTreatment", "Select treatment group:", choices = c("All participants" = "All", "Placebo"= "Placebo", "Digoxin" = "Treatment")), plotlyOutput("history_plot"), h3("Diabetes and Hypertension"), plotlyOutput("medicalHistoryPlot")),
                   tabPanel("Medication Use", h3("Medication Combinations"), p("Select medications to see how many participants took exactly that combination."), checkboxGroupInput("select_meds", "Select medications:", choices = c("Potassium-sparing diuretics" = "DIURETK", "Other diuretics" = "DIURET", "ACE inhibitors" = "ACEINHIB", "Nitrates" = "NITRATES", "Hydralazine" = "HYDRAL", "Other vasodilators" = "VASOD")),fluidRow(infoBoxOutput("medCombCount", width = 12)),plotlyOutput("medicationPlot"))))),
 
+### understanding the data UI Page -Caoimhe
 
 
 tabItem(tabName= "Understanding_the_data", h2("Understanding the data")),
+
+### comparing characteristics UI Page -Pietro
+
 tabItem(tabName = "comparing_characteristics", h2("Comparing Characteristics"), p("Here you can compare different characteristics of participants in the trial."),
         fluidRow(tabBox(width = 12, 
                         tabPanel("Measurentment", selectInput("x_axis", "Select first measurement:", choices = c("Age" = "AGE","BMI" = "BMI", "Systolic blood pressure" = "SYSBP", "DIastolic blood pressure" = "DIABP", "Heart rate" = "HEARTRTE", "Serum creatinine" = "CREAT")),
-                                  selectInput("y_axis", "Select second measurement:", choices = c("Age" = "AGE","BMI" = "BMI", "Systolic blood pressure" = "SYSBP", "DIastolic blood pressure" = "DIABP", "Heart rate" = "HEARTRTE", "Serum creatinine" = "CREAT")), plotlyOutput("comp_scatter"), plotOutput("comp_boxplot")),
+                                  selectInput("y_axis", "Select second measurement:", choices = c("Age" = "AGE","BMI" = "BMI", "Systolic blood pressure" = "SYSBP", "Diastolic blood pressure" = "DIABP", "Heart rate" = "HEARTRTE", "Serum creatinine" = "CREAT"), selected = "BMI"), plotlyOutput("comp_scatter"), plotOutput("comp_boxplot")),
                         tabPanel("Participant Characteristics", h3("Comparing Participant Characteristics"), p("Here how clinical measurements differ between groups of participants can be explored."),
                                  selectInput("char_select", "Select a characteristic:", choices = c("Sex" = "SEX", "Diabetes" = "DIABETES", "Hypertension" = "HYPERTEN", "NYHA Functional Class" = "FUNCTCLS")),
-                                 selectInput("measurent_select", "Select a measurement:", choices = c("Age" = "AGE","BMI" = "BMI", "Systolic blood pressure" = "SYSBP", "DIastolic blood pressure" = "DIABP", "Heart rate" = "HEARTRTE", "Serum creatinine" = "CREAT")), plotOutput("char_comp"))))),
+                                 selectInput("measurent_select", "Select a measurement:", choices = c("Age" = "AGE","BMI" = "BMI", "Systolic blood pressure" = "SYSBP", "Diastolic blood pressure" = "DIABP", "Heart rate" = "HEARTRTE", "Serum creatinine" = "CREAT")), plotOutput("char_comp")),
+                        tabPanel("Categorical Comparisons", h3("Comparing Categorical Characteristics"), p("Here the relationship between different participant characteristics can be explored."),
+                                 selectInput("cat_x", "Select first characteristics:", choices = c("Sex" = "SEX", "Diabetes" = "DIABETES", "Hypertension" = "HYPERTEN", "NYHA Functional Class" = "FUNCTCLS", "Treatment Group" = "TRTMT")),
+                                 selectInput("cat_y", "Select second characteristics:", choices = c("Sex" = "SEX", "Diabetes" = "DIABETES", "Hypertension" = "HYPERTEN", "NYHA Functional Class" = "FUNCTCLS", "Treatment Group" = "TRTMT"), selected = "DIABETES"), plotlyOutput("cat_comp"))))),
+
+
+
+### Outcomes UI Page -
+
 tabItem(tabName = "patient_outcomes", h2("Patient Outcomes"))))
 
 ui <- dashboardPage(dashboardHeader(title = "Digoxin Trial", titleWidth = 250),sidebar, body)
