@@ -124,6 +124,9 @@ output$bmiPlot<- renderPlotly({
   bmi_plot<-ggplot(dig.df, aes(x=TRTMT, fill=TRTMT,y=BMI ))+geom_boxplot()+labs(x="Treatment Group", y="BMI")+theme_classic()+scale_fill_manual(values=c("deepskyblue", "magenta"))
 ggplotly(bmi_plot)
 })
+
+
+
 ### Baseline Characteristics Page Server -Pietro
 
 output$clinicalPlot <- renderPlotly({
@@ -204,6 +207,7 @@ output$medCombCount <- renderInfoBox({
     return(infoBox(title = "Medication Combination",
                    value = "Select at least one Medication",
                    icon = icon("pills")))
+
   }
   diff_meds <- c("DIURETK", "DIURET", "ACEINHIB", "NITRATES", "HYDRAL", "VASOD")
   med_patients <- dig.df
@@ -242,7 +246,15 @@ output$medicationPlot <- renderPlotly({
            title= "Medication Use at Baseline")+
       theme_minimal()
 })
+
+
+
+
 ### Undertsanding the Data Page Server -Caoimhe
+
+
+
+
 
 
 
@@ -270,15 +282,33 @@ output$comp_boxplot <- renderPlot({
     theme_minimal()
 })
 
+
 output$char_comp <- renderPlot({
-  ggplot(dig.df, aes(x = factor(.data[[input$char_select]]), y = .data[[input$measurent_select]]))+
-    geom_boxplot(fill = c("cyan2", "cyan4"), colour = "black")+
+  
+  char.df <- dig.df%>%
+    mutate(HYPERTEN = factor(HYPERTEN, 
+                             levels=c(0,1), 
+                             labels=c("No", "Yes")),
+    DIABETES = factor(DIABETES, 
+                      levels=c(0,1), 
+                      labels=c("No", "Yes")))
+    char.df%>%
+    filter(!is.na(.data[[input$char_select]]))%>%
+    ggplot(aes(x = factor(.data[[input$char_select]]), y = .data[[input$measurent_select]], fill = factor(.data[[input$char_select]])))+
+    geom_boxplot(colour = "black", na.rm = T)+
+    scale_fill_manual(values = c("cyan2", "cyan4", "cyan", "cyan3"))+
     labs(title = "Comparison of Participant Characteristics",
          x = input$char_select, y = input$measurent_select)+
-    theme_minimal()
+    theme_minimal()+
+    theme(legend.position ="none")
 })
 
-### Patient Outcome Server Page  - Caoimhe
+
+
+
+
+
+### Patient Outcome Server Page  - 
 
 
 }
