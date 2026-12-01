@@ -57,14 +57,20 @@ column(width=4,box(width=NULL, title="Select Patients Age:", sliderInput("slider
 tabItem(tabName = "Participants", 
         h2("Participants of the Trial Information Page"), p("At the start of the DIG trial baseline measurements were taken from the participants, here you can explore the participants demographic measurements. The participants demographics include: Age, Sex, Race and BMI."),
         fluidRow(tabBox(width=12, 
+                        
 #participants age plot#
             tabPanel("Participants Age", h3("Age distribution in both treatment groups"), plotlyOutput("agePlot")), 
+
 #participants sex plot#
 tabPanel("Participants Sex", h3("Sex distribution in the treatment groups"), plotlyOutput("sexPlot")), 
+
 #participants race plot#
 tabPanel("Participants Race", h3("Race distribution in the treatment groups"), plotlyOutput("racePlot")), 
+
 #participants bmi plot#
 tabPanel("Participants BMI", h3("BMI distribution in both treatment groups"), plotlyOutput("bmiPlot"))))), 
+
+
 
 ### Baseline Characteristics UI Page -Pietro
 tabItem(tabName = "Baseline_Characteristics", 
@@ -76,10 +82,10 @@ tabItem(tabName = "Baseline_Characteristics",
                   tabPanel("Medical History", h3("Medical History Overview"), selectInput("HistoryTreatment", "Select treatment group:", choices = c("All participants" = "All", "Placebo"= "Placebo", "Digoxin" = "Treatment")), plotlyOutput("history_plot"), h3("Diabetes and Hypertension"), plotlyOutput("medicalHistoryPlot")),
                   tabPanel("Medication Use", h3("Medication Combinations"), p("Select medications to see how many participants took exactly that combination."), checkboxGroupInput("select_meds", "Select medications:", choices = c("Potassium-sparing diuretics" = "DIURETK", "Other diuretics" = "DIURET", "ACE inhibitors" = "ACEINHIB", "Nitrates" = "NITRATES", "Hydralazine" = "HYDRAL", "Other vasodilators" = "VASOD")),fluidRow(infoBoxOutput("medCombCount", width = 12)),plotlyOutput("medicationPlot"))))),
 
+
 ### understanding the data UI Page -Caoimhe
-
-
-tabItem(tabName= "Understanding_the_data", h2("Understanding the data")),
+tabItem(tabName= "Understanding_the_data", 
+        h2("Understanding the data"), p("Below you can select and compare some of the patients baseline characteristics including their demographics and some clinical information which was recorded at the start of the trial.")),
 
 ### comparing characteristics UI Page -Pietro
 
