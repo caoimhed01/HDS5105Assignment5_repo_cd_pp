@@ -126,14 +126,14 @@ ggplotly(bmi_plot)
 })
 ### Baseline Characteristics Page Server -Pietro
 
-output$clinicalPlot <- renderPlot({
+output$clinicalPlot <- renderPlotly({
   measurement <-switch(input$clinicalVariable, "SYSBP" = "Systolic blod pressure (mmHg)", "DIABP" = "Diastolic blod pressure (mmHg)", "CREAT"="Serum creatinine (mg/dL)" , "HEARTRTE" = "Heart Rate (beats/min" )
   ggplot(dig.df, aes(x = .data[[input$clinicalVariable]]))+
     geom_histogram(bins = 50, fill = "#81A1C1", colour = "white", na.rm = T)+
     labs(x = measurement, y = "Number of Participants") + theme_minimal()
 })
 
-output$nyhaPlot <- renderPlot({
+output$nyhaPlot <- renderPlotly({
   nyha <- factor(dig.df$FUNCTCLS, levels = c(1,2,3,4), labels = c("I", "II", "III", "IV"),
                  ordered = T)
   
@@ -144,7 +144,7 @@ output$nyhaPlot <- renderPlot({
     theme_minimal()
 })
 
-output$medicalHistoryPlot <- renderPlot({
+output$medicalHistoryPlot <- renderPlotly({
   medHistory.df <- dig.df%>%
     filter(DIABETES %in% c(0,1), HYPERTEN %in% c(0,1)) %>%
     group_by(DIABETES, HYPERTEN)%>%
@@ -160,7 +160,7 @@ output$medicalHistoryPlot <- renderPlot({
 })
 
 
-output$history_plot <- renderPlot({
+output$history_plot <- renderPlotly({
   medhistory.df <- dig.df
   
   if(input$HistoryTreatment != "All"){
@@ -189,7 +189,7 @@ output$history_plot <- renderPlot({
 
   }) 
 
-output$symptomsPlot <- renderPlot({
+output$symptomsPlot <- renderPlotly({
   ggplot(dig.df, aes(y = factor(.data[[input$symptoms_selection]])))+
     geom_bar(fill = "#81A1C1", colour = "white") +
     labs(x = "Number of Participants", y = NULL)+
@@ -223,7 +223,7 @@ output$medCombCount <- renderInfoBox({
           icon =icon("pills"), color = "light-blue")
 })
 
-output$medicationPlot <- renderPlot({
+output$medicationPlot <- renderPlotly({
   
   meds.df <- dig.df%>%
     select(DIURETK, DIURET, ACEINHIB, NITRATES, HYDRAL, VASOD)%>%
@@ -249,7 +249,7 @@ output$medicationPlot <- renderPlot({
 ### Comparing Characteristics Page Server  -Pietro
 
 
-output$comp_scatter <- renderPlot({
+output$comp_scatter <- renderPlotly({
   ggplot(dig.df, aes(x = .data[[input$x_axis]], y = .data[[input$y_axis]]))+
     geom_point(colour = "#81a1c1", alpha = 0.5)+
                  labs(x = input$x_axis, y = input$y_axis,
@@ -266,12 +266,13 @@ output$comp_boxplot <- renderPlot({
     geom_boxplot()+
     facet_wrap(~ Variable, scales = "free_y")+
     labs(title = "Baseline Characteristics by Treatment Group", x = "Treatment Group", y = "Value") +
-    scale_fill_manual(values = c("green2", "pink3"))
+    scale_fill_manual(values = c("cyan2", "cyan4"))+
+    theme_minimal()
 })
 
 output$char_comp <- renderPlot({
   ggplot(dig.df, aes(x = factor(.data[[input$char_select]]), y = .data[[input$measurent_select]]))+
-    geom_boxplot(fill = "#81a1c1", colour = "black")+
+    geom_boxplot(fill = c("cyan2", "cyan4"), colour = "black")+
     labs(title = "Comparison of Participant Characteristics",
          x = input$char_select, y = input$measurent_select)+
     theme_minimal()
