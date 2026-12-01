@@ -85,7 +85,9 @@ tabItem(tabName = "Baseline_Characteristics",
 
 ### understanding the data UI Page -Caoimhe
 tabItem(tabName= "Understanding_the_data", 
-        h2("Understanding the data"), p("Below you can select and compare some of the patients baseline characteristics including their demographics and some clinical information which was recorded at the start of the trial.")),
+        h2("Understanding the data"), p("Below you can select and compare some of the patients baseline characteristics including their demographics and some clinical information which was recorded at the start of the trial."),
+        fluidRow(tabBox(width=12,
+                        tabPanel("Patients Characteristics")))),
 
 ### comparing characteristics UI Page -Pietro
 
