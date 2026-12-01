@@ -53,7 +53,7 @@ dig.df$DEATH<-factor(dig.df$DEATH,
 
 
 
-variable_labels <- c(AGE = "Age (years", BMI = "BMI (kg/m²)",
+variable_labels <- c(AGE = "Age (years)", BMI = "BMI (kg/m²)",
                      SYSBP = "Systolic Blood Pressure (mmHg)", DIABP = "Diastolic Blood Pressure (mmHg)",
                      HEARTRTE = "Heart Rate (beats/min)", CREAT = "Serum Creatinine (mg/dL)",
                      KLEVEL = "Serum Potassium", SEX = "Sex",
@@ -138,10 +138,10 @@ ggplotly(bmi_plot)
 ### Baseline Characteristics Page Server -Pietro
 
 output$clinicalPlot <- renderPlotly({
-  measurement <-switch(input$clinicalVariable, "SYSBP" = "Systolic blod pressure (mmHg)", "DIABP" = "Diastolic blod pressure (mmHg)", "CREAT"="Serum creatinine (mg/dL)" , "HEARTRTE" = "Heart Rate (beats/min" )
+  
   ggplot(dig.df, aes(x = .data[[input$clinicalVariable]]))+
     geom_histogram(bins = 50, fill = "#81A1C1", colour = "white", na.rm = T)+
-    labs(x = measurement, y = "Number of Participants") + theme_minimal()
+    labs(x = variable_labels[input$clinicalVariable], y = "Number of Participants", title = variable_labels[input$clinicalVariable]) + theme_minimal()
 })
 
 output$nyhaPlot <- renderPlotly({
@@ -273,7 +273,7 @@ output$comp_scatter <- renderPlotly({
   ggplot(dig.df, aes(x = .data[[input$x_axis]], y = .data[[input$y_axis]]))+
     geom_point(colour = "#81a1c1", alpha = 0.5)+
                  labs(x = variable_labels[input$x_axis], y = variable_labels[input$y_axis],
-                      title = "Comparing Measurements")+
+                      title = paste(variable_labels[input$x_axis], "vs", variable_labels[input$y_axis]))+
                  theme_minimal()
                  
 })
@@ -305,7 +305,7 @@ output$char_comp <- renderPlot({
     ggplot(aes(x = factor(.data[[input$char_select]]), y = .data[[input$measurent_select]], fill = factor(.data[[input$char_select]])))+
     geom_boxplot(colour = "black", na.rm = T)+
     scale_fill_manual(values = c("cyan2", "cyan4", "cyan", "cyan3"))+
-    labs(title = "Comparison of Participant Characteristics",
+    labs(title = paste(variable_labels[input$measurent_select], "by", variable_labels[input$char_select]),
          x = variable_labels[input$char_select], y = variable_labels[input$measurent_select])+
     theme_minimal()+
     theme(legend.position ="none")
@@ -328,7 +328,7 @@ output$cat_comp <- renderPlotly({
     geom_bar(position = "fill", colour ="white")+
     scale_y_continuous(labels= scales::label_percent())+
     scale_fill_manual(values = c("cyan2", "cyan4", "cyan", "cyan3"))+
-    labs(title = "Comparison of Categorical Characteristics",
+    labs(title = paste(variable_labels[input$cat_y], "by", variable_labels[input$cat_x]),
          x= variable_labels[input$cat_x], y = "Percentage of Participants",
          fill = variable_labels[input$cat_y])+
     theme_minimal()
