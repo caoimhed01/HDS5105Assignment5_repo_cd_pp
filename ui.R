@@ -46,7 +46,7 @@ tabItems(tabItem(tabName = "Home",
                  h2("Welcome to the DIG Trial!"), p("The Digitalis Investigation Group (DIG) was carried out previously as a multicenter trial with greater than 300 participating centers in the US and Canada. 
 DIG trial was carried out as a randomized and double-blind trial. The trial was carried out in patients to examine the safety and efficacy of using Digoxin as treatment in patients specifically with congestive heart failure in sinus rhythm. 
 On this app the data from the DIG trial can be explored specifically the outcomes and baseline data.This is a brief introduction page regarding the trial, below the proportion of participants who received the placebo and whom received the Digoxin treatment is visualised. You can select an age range and visualise the percentage of patients in that range partaking in the trial."),
-                 fluidRow(infoBox("Total Participants in the Trial", nrow(dig.df), icon=icon("users-rays"), width=6, color="black")),
+                 fluidRow(infoBox("Total Participants in the Trial", nrow(dig.df), icon=icon("users-rays"), width=8, color="black")),
 fluidRow(column(width=8,box(title = "About the Digoxin Trial", background="light-blue", solidHeader=TRUE,width = NULL, 
             p("Participants were randmoly assigned to received Digoxin or Placebo treatment. The percentage of patient's in both groups is visualised."), 
             plotlyOutput("Proportion_of_Participants"), height=550)),
