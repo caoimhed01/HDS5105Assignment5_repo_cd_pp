@@ -106,6 +106,11 @@ tabItem(tabName = "comparing_characteristics", h2("Comparing Characteristics"), 
 
 ### Outcomes UI Page -
 
-tabItem(tabName = "patient_outcomes", h2("Patient Outcomes"))))
+tabItem(tabName = "patient_outcomes", h2("Patient Outcomes"), 
+        fluidRow(tabBox(width=12, 
+                        tabPanel("Patient Outcome", selectInput("x_axis", "Select Patient Outcome", choices=c("DEATH"))))))))
+
+
+#ui#
 
 ui <- dashboardPage(dashboardHeader(title = "Digoxin Trial", titleWidth = 250),sidebar, body)
