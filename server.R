@@ -63,9 +63,12 @@ variable_labels <- c(AGE = "Age (years)", BMI = "BMI (kg/m²)",
                      HEARTRTE = "Heart Rate (beats/min)", CREAT = "Serum Creatinine (mg/dL)",
                      KLEVEL = "Serum Potassium", SEX = "Sex",
                      DIABETES = "Diabetes", HYPERTEN = "Hypertension",
-                     FUNCTCLS = "NYHA Functional Class", TRTMT = " Treatment Group")
+                     FUNCTCLS = "NYHA Functional Class", TRTMT = " Treatment Group", RESTDYS= "Shortness of breath at rest" , 
+                     EXERTDYS = "Shortness of breath during activity" , ACTLIMIT = "Activity limitations" , PEDEMA = "Peripherical swelling" , 
+                     RALES = "Pulmonary crackles" , ELEVJVP ="Elevated jugular venous pressure" , S3 = "Additional heart sound(S3)" , 
+                     PULCONG = "Pulmonary congestion")
 
-### Server Home Page  -Pietro##
+### Server Home Page  - Pietro##
 ##plot for homepage ##
 
 function(input, output){
@@ -210,12 +213,22 @@ output$history_plot <- renderPlotly({
   }) 
 
 output$symptomsPlot <- renderPlotly({
+  
   ggplot(dig.df, aes(y = factor(.data[[input$symptoms_selection]])))+
     geom_bar(fill = "#81A1C1", colour = "white") +
-    labs(x = "Number of Participants", y = NULL)+
+    labs(x = "Number of Participants", y = variable_labels[input$symptoms_selection])+
     theme_minimal()
 }
 )
+output$symptomsBox <- renderInfoBox({
+  
+  infoBox(title = "Signs and Symptoms Classification",value = tagList("Classification: 0-3", subtitle = br(), "0 - No sign/symptom", br(),
+                                                                      "1 - low level of sign/symptom", br(),
+                                                                      "2 - mild level of sign/symptom", br(),
+                                                                      "3 - sever level of sign/symptom"),
+          icon = icon("info-circle"),
+          color = "light-blue")
+})
 
 
 output$medCombCount <- renderInfoBox({
@@ -243,6 +256,9 @@ output$medCombCount <- renderInfoBox({
   infoBox(title = "Exact medication combination", value = nrow(med_patients), subtitle = paste0(round(percentage, 1), "% of all participants"),
           icon =icon("pills"), color = "light-blue")
 })
+
+
+
 
 output$medicationPlot <- renderPlotly({
   
