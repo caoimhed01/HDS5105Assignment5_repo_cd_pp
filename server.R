@@ -29,7 +29,7 @@ dig.df<-dig.df%>%
 
 dig.df$TRTMT <- factor(dig.df$TRTMT,
                        levels = c(0, 1),
-                       labels = c("Placebo", "Treatment")) 
+                       labels = c("Placebo", "Digoxin")) 
 
 dig.df$SEX<-factor(dig.df$SEX,
                    levels = c(1, 2 ), 
@@ -88,7 +88,7 @@ output$placeboBox <- renderInfoBox({
   
   patients <- age_range() 
   
-  total <- sum(patients$TRTMT %in% c("Placebo","Treatment"))
+  total <- sum(patients$TRTMT %in% c("Placebo","Digoxin"))
   placebo <- sum(patients$TRTMT == "Placebo", na.rm = T)
   
   percentage <- if (total >0) {
@@ -106,8 +106,8 @@ output$digoxinBox <- renderInfoBox({
   
   patients <- age_range()
   
-  total <- sum(patients$TRTMT %in% c("Placebo","Treatment"))
-  digoxin <- sum(patients$TRTMT == "Treatment", na.rm = T)
+  total <- sum(patients$TRTMT %in% c("Placebo","Digoxin"))
+  digoxin <- sum(patients$TRTMT == "Digoxin", na.rm = T)
   
   percentage <- if (total >0) {
     paste0(round(digoxin / total * 100, 1), "%")
