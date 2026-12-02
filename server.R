@@ -71,7 +71,7 @@ variable_labels <- c(AGE = "Age (years)", BMI = "BMI (kg/m²)",
 function(input, output){
   output$Proportion_of_Participants <- renderPlotly({
     homepageplot<-ggplot(dig.df, aes(x=TRTMT))+
-      geom_bar(aes(y = after_stat(prop), group = 1), fill = c("cyan3", "cyan4"))+
+      geom_bar(aes(y = after_stat(prop), group = 1), fill = c("cyan2", "darkblue"))+
       scale_y_continuous(labels = scales::label_percent()) +
       labs(x = "Treatment group", y = "% of Participantsc in Treatment Groups")+
       theme_minimal()
@@ -97,7 +97,7 @@ output$placeboBox <- renderInfoBox({
     "N/A"
   }
   
-  infoBox( title = "Placebo", value = percentage, icon = icon("users"), color = "blue" ,fill = T)
+  infoBox( title = "Placebo", value = percentage, icon = icon("users"), color = "teal" ,fill = T)
 })
 
 ##digoxin info box##
@@ -115,13 +115,13 @@ output$digoxinBox <- renderInfoBox({
     "N/A"
   }
   
-  infoBox( title = "Digoxin", value = percentage, icon = icon("pills"), color = "teal" ,fill = T)
+  infoBox( title = "Digoxin", value = percentage, icon = icon("pills"), color = "blue" ,fill = T)
 })
 
 ### Participants Page Server -Caoimhe
 ##age plotly##
 output$agePlot<- renderPlotly({
-  age_plot<-ggplot(dig.df,aes(x=AGE, fill=TRTMT))+geom_histogram(binwidth=5, alpha=1)+labs(x="Years", y="Number of Participants", fill="Treatment Group")+scale_fill_manual(values=c("darkturquoise", "cadetblue"))
+  age_plot<-ggplot(dig.df,aes(x=AGE, fill=TRTMT))+geom_histogram(binwidth=1, alpha=1)+labs(x="Years", y="Number of Participants", fill="Treatment Group")+scale_fill_manual(values=c("darkturquoise", "cadetblue"))
 ggplotly(age_plot)
 })
 
@@ -133,12 +133,12 @@ ggplotly(sex_plot)
 
 ##race plotly##
 output$racePlot<-renderPlotly({
- race_plottt<- ggplot(dig.df,mapping=aes(x=TRTMT, fill=RACE))+geom_bar(alpha=1, position="dodge")+labs(x="Treatment group", y="Number of Participants", fill="Race")+scale_fill_manual(values=c("navy", "grey"))+theme_minimal()
+ race_plottt<- ggplot(dig.df,mapping=aes(x=TRTMT, fill=RACE))+geom_bar(alpha=1, position="dodge")+labs(x="Treatment group", y="Number of Participants", fill="Race")+scale_fill_manual(values=c("navy", "lightblue2"))+theme_minimal()
 ggplotly(race_plottt)
 })
 ##bmi plotly##
 output$bmiPlot<- renderPlotly({
-  bmi_plot<-ggplot(dig.df, aes(x=TRTMT, fill=TRTMT,y=BMI ))+geom_boxplot()+labs(x="Treatment Group", y="Number of Participants", fill="BMI")+theme_classic()+scale_fill_manual(values=c("deepskyblue", "magenta"))
+  bmi_plot<-ggplot(dig.df, aes(x=TRTMT, fill=TRTMT,y=BMI ))+geom_boxplot()+labs(x="Treatment Group", y="Number of Participants", fill="BMI")+theme_classic()+scale_fill_manual(values=c("cornflowerblue", "powderblue"))
 ggplotly(bmi_plot)
 })
 

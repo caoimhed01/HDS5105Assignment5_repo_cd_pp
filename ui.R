@@ -26,7 +26,8 @@ sidebarMenu(id="navigation",
     menuItem("Clinical and health status", tabName = "Baseline_Characteristics", icon=icon("notes-medical")), 
     menuItem("Understanding the Data", tabName = "Understanding_the_data", icon=icon("chart-simple")),
     menuItem("Comparing Characteristics", tabName = "comparing_characteristics", icon=icon("chart-line")),
-    menuItem("Patient Ouctomes", tabName = "patient_outcomes", icon=icon("heart-pulse")))
+    menuItem("Patient Ouctomes", tabName = "patient_outcomes", icon=icon("heart-pulse")), 
+    menuItem("Dig Trial Raw Data", tabName ="raw_data", icon=icon("calculator")))
   )
 
 ##body##
@@ -87,7 +88,11 @@ tabItem(tabName = "Baseline_Characteristics",
 tabItem(tabName= "Understanding_the_data", 
         h2("Understanding the data"), p("Below you can select and compare some of the patients baseline characteristics including their demographics and some clinical information which was recorded at the start of the trial."),
         fluidRow(tabBox(width=12,
-                        tabPanel("Patients Characteristics")))),
+          tabPanel("Patients Characteristics"),
+          selectInput(inputId="TRTMT", label="Select Treatment Group:", choices=c("Placebo", "Digoxin"), multiple=FALSE), 
+            radioButtons(inputId="SEX", label="Select Participant Sex:", choices=c("Female", "Male")), 
+          sliderInput("BMI", "Select Participant BMI Range:", min=14, max=64, value=c(30,40)), 
+          sliderInput("AGE", "Select Participant Age Range:", min=21, max=90, value=c(30,40))))),
 
 ### comparing characteristics UI Page -Pietro
 
@@ -108,7 +113,8 @@ tabItem(tabName = "comparing_characteristics", h2("Comparing Characteristics"), 
 
 tabItem(tabName = "patient_outcomes", h2("Patient Outcomes"), 
         fluidRow(tabBox(width=12, 
-                        tabPanel("Patient Outcome", selectInput("x_axis", "Select Patient Outcome", choices=c("DEATH"))))))))
+                        tabPanel("Patient Outcome", selectInput("x_axis", "Select Patient Outcome", choices=c("DEATH")))))), 
+tabItem(tabName = "raw_data", h2("DIG Trial Raw Data"))))
 
 
 #ui#
