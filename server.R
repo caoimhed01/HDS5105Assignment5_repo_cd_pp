@@ -269,9 +269,26 @@ output$medicationPlot <- renderPlotly({
 
 ### Undertsanding the Data Page Server -Caoimhe
 
+demographics_page<-reactive({
+  dig.df%>%
+    filter(TRTMT==input$TRTMT)%>%
+    filter(SEX ==input$SEX)%>%
+    filter(BMI>= input$BMI[1] & BMI<= input$BMI[2])%>%
+    filter(AGE>=input$AGE[1] & AGE <= input$AGE[2])
+})
 
+output$demographicsplot1<- renderPlotly({
+  
+  demoplot<-ggplot(data=demographics_page(), aes(x=AGE, y=BMI))+
+    geom_point(alpha=1, colour = "blue")
+  
+  ggplotly(demoplot)
+})
 
-
+output$table1<- DT::renderDT({
+  demographics_page()%>%
+    select(TRTMT, SEX, BMI, AGE)
+  })
 
 
 

@@ -82,22 +82,22 @@ tabItem(tabName = "Baseline_Characteristics",
                            h3("NHYA Functional Class"), plotlyOutput("nyhaPlot")),
                   tabPanel("Signs and Symptoms", h3("Signs and Symptoms at Baseline"),p("Here the signs and symptoms recorded when the participants enetered the trial can be explored"), selectInput("symptoms_selection", "Select a sign or symptom:", choices = c("Shortness of breath at rest" = "RESTDYS", "Shortness of breath during activity" = "EXERTDYS", "Activity limitations" = "ACTLIMIT", "Peripherical swelling" = "PEDEMA", "Pulmonary crackles" = "RALES", "Elevated jugular venous pressure" = "ELEVJVP", "Additional heart sound(S3)" = "S3", "Pulmonary congestion" = "PULCONG" )), plotlyOutput("symptomsPlot")),
                   tabPanel("Medical History", h3("Medical History Overview"), selectInput("HistoryTreatment", "Select treatment group:", choices = c("All participants" = "All", "Placebo"= "Placebo", "Digoxin" = "Treatment")), plotlyOutput("history_plot"), h3("Diabetes and Hypertension"), plotlyOutput("medicalHistoryPlot")),
-                  tabPanel("Medication Use", h3("Medication Combinations"), p("Select medications to see how many participants took exactly that combination."), checkboxGroupInput("select_meds", "Select medications:", choices = c("Potassium-sparing diuretics" = "DIURETK", "Other diuretics" = "DIURET", "ACE inhibitors" = "ACEINHIB", "Nitrates" = "NITRATES", "Hydralazine" = "HYDRAL", "Other vasodilators" = "VASOD")),fluidRow(infoBoxOutput("medCombCount", width = 12)),plotlyOutput("medicationPlot")),
-                  fluidRow(box(width=4, title="Scatter Plot", collapsible=TRUE, solidHeader=TRUE, background="navy", 
-                               plotOutput("demographicsplot1")), 
-                           box(width=8, title="Data", collapsible=TRUE, solidHeader=TRUE, DT::DTOutput("table1"))
-                           )))),
+                  tabPanel("Medication Use", h3("Medication Combinations"), p("Select medications to see how many participants took exactly that combination."), checkboxGroupInput("select_meds", "Select medications:", choices = c("Potassium-sparing diuretics" = "DIURETK", "Other diuretics" = "DIURET", "ACE inhibitors" = "ACEINHIB", "Nitrates" = "NITRATES", "Hydralazine" = "HYDRAL", "Other vasodilators" = "VASOD")),fluidRow(infoBoxOutput("medCombCount", width = 12)),plotlyOutput("medicationPlot"))))),
 
 
 ### understanding the data UI Page -Caoimhe
 tabItem(tabName= "Understanding_the_data", 
         h2("Understanding the data"), p("Below you can select and compare some of the patients baseline characteristics including their demographics and some clinical information which was recorded at the start of the trial."),
         fluidRow(tabBox(width=12,
-          tabPanel("Patients Characteristics"),
-          selectInput(inputId="TRTMT", label="Select Treatment Group:", choices=c("Placebo", "Digoxin"), multiple=FALSE), 
+          tabPanel("Patients Characteristics",
+          fluidRow(column(width=4, 
+            selectInput(inputId="TRTMT", label="Select Treatment Group:", choices=c("Placebo", "Treatment"), multiple=FALSE), 
             radioButtons(inputId="SEX", label="Select Participant Sex:", choices=c("Female", "Male")), 
           sliderInput("BMI", "Select Participant BMI Range:", min=14, max=64, value=c(30,40)), 
-          sliderInput("AGE", "Select Participant Age Range:", min=21, max=90, value=c(30,40))))),
+          sliderInput("AGE", "Select Participant Age Range:", min=21, max=90, value=c(30,40))), 
+          column(width=8, box(width=12, title ="Scatter Plot", collapsible=TRUE,background="light-blue", solidHeader = TRUE, 
+                       plotlyOutput("demographicsplot1")))), 
+                   fluidRow(box(width=12, title="Data", collapsible=TRUE, solidHeader = TRUE, DT::DTOutput("table1"))))))),
 
 ### comparing characteristics UI Page -Pietro
 
