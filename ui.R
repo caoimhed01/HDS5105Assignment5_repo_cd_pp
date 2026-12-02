@@ -76,7 +76,7 @@ tabPanel("Participants BMI", h3("BMI distribution in both treatment groups"), pl
 
 ### Baseline Characteristics UI Page -Pietro
 tabItem(tabName = "Baseline_Characteristics", 
-        h2("Baseline Characteristics content"), p("Here the participants' information at the beginning of the Digoxin Trial can be explored, including heart health, symptoms, medical history, and medication use. Below you can choose a section to see what was recorded."),
+        h2("Baseline Characteristics content"), p("Here the participants' clinical measurements at the beginning of the Digoxin Trial can be explored, including heart health, symptoms, medical history, and medication use. Below you can choose a section to see what was recorded."),
   fluidRow(tabBox(width = 12, 
                   tabPanel("Heart Health and Measurements", selectInput("clinicalVariable", "Select a measurement:", choices = c("Systolic blod pressure (mmHg)" = "SYSBP", "Diastolic blod pressure (mmHg)" = "DIABP", "Serum creatinine (mg/dL)" = "CREAT", "Heart Rate (beats/min)" = "HEARTRTE" )) ,plotlyOutput("clinicalPlot"), 
                            h3("NHYA Functional Class"), plotlyOutput("nyhaPlot")),
