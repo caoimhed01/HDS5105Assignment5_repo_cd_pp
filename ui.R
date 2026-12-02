@@ -119,7 +119,8 @@ tabItem(tabName = "comparing_characteristics", h2("Comparing Characteristics"), 
 tabItem(tabName = "patient_outcomes", h2("Patient Outcomes"), 
         fluidRow(tabBox(width=12, 
                         tabPanel("Patient Outcome", selectInput("x_axis", "Select Patient Outcome", choices=c("DEATH")))))), 
-tabItem(tabName = "raw_data", h2("DIG Trial Raw Data"))))
+tabItem(tabName = "raw_data", h2("DIG Trial Raw Data"), 
+        fluidRow(box(width=12, title="Raw DIG Trial Data", collapsible=TRUE,solidHeader=TRUE, DT::DTOutput("table2"))))))
 
 
 #ui#

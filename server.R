@@ -365,6 +365,10 @@ output$cat_comp <- renderPlotly({
 
 
 ### Patient Outcome Server Page  - 
+###raw data page##
+output$table2<- DT::renderDT({
+  dig.df
+})
 
 
 }
