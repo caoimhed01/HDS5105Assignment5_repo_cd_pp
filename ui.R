@@ -50,7 +50,7 @@ On this app the data from the DIG trial can be explored specifically the outcome
 fluidRow(column(width=8,box(title = "About the Digoxin Trial", background="light-blue", solidHeader=TRUE,width = NULL, 
             p("Participants were randmoly assigned to received Digoxin or Placebo treatment. The percentage of patient's in both groups is visualised."), 
             plotlyOutput("Proportion_of_Participants"), height=550)),
-column(width=4,box(width=NULL, title="Select Patients Age:", sliderInput("slider","Age range:", min=21, max=90, value=c(30,40))), 
+column(width=4,box(width=NULL, title="Select Patients Age:", sliderInput("slider","Age range:", min= min(dig.df$AGE), max= max(dig.df$AGE), value=c(30,40))), 
        infoBoxOutput("digoxinBox", width=12), infoBoxOutput("placeboBox", width=12)))), 
 
 
