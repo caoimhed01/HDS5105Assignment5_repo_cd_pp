@@ -149,18 +149,29 @@ tabItem(tabName = "comparing_characteristics", h2("Comparing the Data"), p("Here
 
 tabItem(tabName = "patient_outcomes", h2("Patient Outcomes"), 
         fluidRow(tabBox(width=12, 
-                        tabPanel("Patient Outcome", selectInput("x_axis_death", "Select Patient Outcome", choices=c("DEATH"))),
+                        tabPanel("Patient outcomes", p("here you can explore the patients outcomes in the trial."), 
+                                 fluidRow(column(width=4, 
+                                selectInput(inputId="TRTMT_outcome", label="Select Treatment Group:", choices=c("All", "Placebo", "Digoxin"), multiple=FALSE), 
+                                 selectInput(inputId="DEATH_outcome", label="Select Patient outcome:", choices=c("Dead", "Alive"), multiple=FALSE), 
+                                 radioButtons(inputId="SEX_outcome", label="Select Participant Sex:", choices=c("All","Female", "Male")),
+                                 radioButtons(inputId="RACE_outcome", label="Select Participant Race:", choices=c("All", "White", "Nonwhite"))), 
+                        column(width=8, box(width=12, title ="Scatter Plot", collapsible=TRUE,background="light-blue", solidHeader = TRUE, 
+                                            plotlyOutput("outcomeplot1")))),
+                 fluidRow(box(width=12, title="Data", collapsible=TRUE, solidHeader = TRUE, DT::DTOutput("table2")))),
                         ### comparing characteristics vs outcomes
-                        
-                        tabPanel("Characteristics vs Outcomes",p("Here how baseline patient characteristics and measurements are associated with patient outcomes during the DIG trial can be explored."),
+                        tabPanel("Characteristics vs Outcomes",
+                                 p("Here how baseline patient characteristics and measurements are associated with patient outcomes during the DIG trial can be explored."),
                                  selectInput("outcomes_treatment", "Select Treatment Group:", choices = c("All", "Placebo", "Digoxin")),
                                  ## numerical vs outcome
-                                 h3("Measurements vs Patient Outcomes"), p("Compare the distribution of baseline measurements between patients with different outcomes."),
-                                 fluidRow(column(width = 6, selectInput("outcome_measurement", "Select Measurement:",
-                                                                        choices = list("Demographics" = c("Age" = "AGE", "BMI" = "BMI"),
+                                 h3("Measurements vs Patient Outcomes"), 
+                                 p("Compare the distribution of baseline measurements between patients with different outcomes."),
+                                 fluidRow(column(width = 6, 
+                                    selectInput("outcome_measurement", "Select Measurement:",
+                                      choices = list("Demographics" = c("Age" = "AGE", "BMI" = "BMI"),
                                                                                        "Heart Health" = c("Ejection Fraction (%)" = "EJF_PER" ,"Systolic blood pressure (mmHg)" = "SYSBP", "Diastolic blood pressure (mmHg)" = "DIABP", "Heart rate" = "HEARTRTE"),
                                                                                        "Blood Measurement" = c("Serum creatinine" = "CREAT", "Serum Potassium" = "KLEVEL")))),
-                                          column(width = 6, selectInput("outcomes_num", "Select Patient Outcome:",
+                                          column(width = 6, 
+                                                 selectInput("outcomes_num", "Select Patient Outcome:",
                                                                         choices = c("Mortality" = "DEATH",
                                                                                     "Hospitalisation" = "HOSP", "Cardiovascular Disease" = "CVD",
                                                                                     "Worsening Heart Failure" = "WHF")))),
@@ -178,7 +189,7 @@ tabItem(tabName = "patient_outcomes", h2("Patient Outcomes"),
                                                                                     "Hospitalisation" = "HOSP", "Cardiovascular Disease" = "CVD",
                                                                                     "Worsening Heart Failure" = "WHF")))), plotlyOutput("outcomes_barplot"), p("The chart displays the percentage of participants experiencing each selected outcome across the categories of the chosen baseline characteristic."))))), 
 tabItem(tabName = "raw_data", h2("DIG Trial Raw Data"), 
-        fluidRow(box(width=12, title="Raw DIG Trial Data", collapsible=TRUE,solidHeader=TRUE, DT::DTOutput("table2"))))))
+        fluidRow(box(width=12, title="Raw DIG Trial Data", collapsible=TRUE,solidHeader=TRUE, DT::DTOutput("table3"))))))
 
 
 #ui#

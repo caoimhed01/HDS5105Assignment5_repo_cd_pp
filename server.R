@@ -397,6 +397,8 @@ output$cat_comp <- renderPlotly({
          x= variable_labels[input$cat_x], y = "Percentage of Participants",
          fill = variable_labels[input$cat_y])
 })
+### Patient Outcome Server Page  -
+
 
 ### Comparing Char vs Outcome
 
@@ -477,9 +479,11 @@ output$outcomes_barplot <- renderPlotly({
     
 })
 
-### Patient Outcome Server Page  - 
+
+
+
 ###raw data page##
-output$table2<- DT::renderDT({
+output$table3<- DT::renderDT({
   dig.df
 })
 
