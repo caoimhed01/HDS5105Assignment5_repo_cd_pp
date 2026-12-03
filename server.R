@@ -288,9 +288,19 @@ output$medicationPlot <- renderPlotly({
 ### Undertsanding the Data Page Server -Caoimhe
 
 demographics_page<-reactive({
-  dig.df%>%
-    filter(TRTMT==input$TRTMT)%>%
-    filter(SEX ==input$SEX)%>%
+  
+  demographics.df <- dig.df
+  if(input$TRTMT != "All"){
+    demographics.df <- demographics.df%>%
+      filter(TRTMT == input$TRTMT)
+  }
+  
+  if(input$SEX != "All"){
+    demographics.df <- demographics.df%>%
+      filter(SEX == input$SEX)
+    
+  }
+  demographics.df%>%
     filter(BMI>= input$BMI[1] & BMI<= input$BMI[2])%>%
     filter(AGE>=input$AGE[1] & AGE <= input$AGE[2])
 })

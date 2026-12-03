@@ -107,8 +107,8 @@ tabItem(tabName= "Understanding_the_data",
         fluidRow(tabBox(width=12,
           tabPanel("Patients Characteristics",
           fluidRow(column(width=4, 
-            selectInput(inputId="TRTMT", label="Select Treatment Group:", choices=c("Placebo", "Digoxin"), multiple=FALSE), 
-            radioButtons(inputId="SEX", label="Select Participant Sex:", choices=c("Female", "Male")), 
+            selectInput(inputId="TRTMT", label="Select Treatment Group:", choices=c("All", "Placebo", "Digoxin"), multiple=FALSE), 
+            radioButtons(inputId="SEX", label="Select Participant Sex:", choices=c("All","Female", "Male")), 
           sliderInput("BMI", "Select Participant BMI Range:", min=14, max=64, value=c(30,40)), 
           sliderInput("AGE", "Select Participant Age Range:", min=21, max=90, value=c(30,40))), 
           column(width=8, box(width=12, title ="Scatter Plot", collapsible=TRUE,background="light-blue", solidHeader = TRUE, 
@@ -139,32 +139,7 @@ tabItem(tabName = "comparing_characteristics", h2("Comparing the Data"), p("Here
                         tabPanel("Participant Characteristics", h3("Comparing Participant Characteristics"), p("Here how clinical measurements differ between groups of participants can be explored."),
                                  selectInput("char_select", "Select a characteristic:", choices = c("Sex" = "SEX", "Diabetes" = "DIABETES", "Hypertension" = "HYPERTEN", "NYHA Functional Class" = "FUNCTCLS")),
                                  selectInput("measurent_select", "Select a measurement:", choices = c("Age" = "AGE","BMI" = "BMI", "Systolic blood pressure" = "SYSBP", "Diastolic blood pressure" = "DIABP", "Heart rate" = "HEARTRTE", "Serum creatinine" = "CREAT", "Serum Potassium" = "KLEVEL")), plotOutput("char_comp")),
-                        
-### comparing characteristics vs outcomes
-
-                        tabPanel("Characteristics vs Outcomes",p("Here how baseline patient characteristics and measurements are associated with patient outcomes during the DIG trial can be explored."),
-                                  selectInput("outcomes_treatment", "Select Treatment Group:", choices = c("All", "Placebo", "Digoxin")),
-## numerical vs outcome
-                                  h3("Measurements vs Patient Outcomes"), p("Compare the distribution of baseline measurements between patients with different outcomes."),
-                                  fluidRow(column(width = 6, selectInput("outcome_measurement", "Select Measurement:",
-                                                                         choices = list("Demographics" = c("Age" = "AGE", "BMI" = "BMI"),
-                                                                                        "Heart Health" = c("Systolic blood pressure (mmHg)" = "SYSBP", "Diastolic blood pressure (mmHg)" = "DIABP", "Heart rate" = "HEARTRTE"),
-                                                                                        "Blood Measurement" = c("Serum creatinine" = "CREAT", "Serum Potassium" = "KLEVEL")))),
-                                                  column(width = 6, selectInput("outcomes_num", "Select Patient Outcome:",
-                                                                                choices = c("Mortality" = "DEATH",
-                                                                                            "Hospitalisation" = "HOSP")))),
-                                           plotlyOutput("outcome_boxplot"), hr(),
-                                           ## Cat vs Outcomes
-                                           h3("Categorical Characteristics vs Patient Outcomes"), p("Compare the proportion of patients experiencing different outcomes according to their baseline characteristics."),
-                                           fluidRow(column(width = 6, selectInput("outcome_char", "Select Characteristic:",
-                                                                                  choices = list("Demographics" = c("Sex" = "SEX", "Race" = "RACE"),
-                                                                                              "Heart Health" = c("NYHA Functional Class" = "FUNCTCLS"),
-                                                                                              "Medical History" = c("Diabetes" = "DIABETES", "Hypertension" = "HYPERTEN", "Previous Heart Attack" = "PREVMI", "ANgina" = "ANGINA"),
-                                                                                              "Signs and symptoms" = c("Shortness of breath at rest" = "RESTDYS", "Shortness of breath during activity" = "EXERTDYS", "Activity limitations" = "ACTLIMIT", "Peripheral swelling" = "PEDEMA", "Pulmonary crackles" = "RALES", "Elevated jugular venous pressure" = "ELEVJVP", "Additional heart sound(S3)" = "S3", "Pulmonary congestion" = "PULCONG" ),
-                                                                                              "Medication Use" = c("Potassium-sparing dieuretics" = "DIURETK", "Other diuretics" = "DIURET", "ACE inhibitors" = "ACEINHIB", "Nitrates" = "NITRATES", "Hydralazine" = "HYDRAL", "Other vasodilators" = "VASOD")))),
-                                                    column(width = 6, selectInput("outcome_cat", "Select Patient Outcome:",
-                                                                                  choices = c("Mortality" = "DEATH",
-                                                                                              "Hospitalisation" = "HOSP")))), plotlyOutput("outcomes_barplot"))
+        
 
 
         ))),
@@ -172,7 +147,32 @@ tabItem(tabName = "comparing_characteristics", h2("Comparing the Data"), p("Here
 
 tabItem(tabName = "patient_outcomes", h2("Patient Outcomes"), 
         fluidRow(tabBox(width=12, 
-                        tabPanel("Patient Outcome", selectInput("x_axis_death", "Select Patient Outcome", choices=c("DEATH")))))), 
+                        tabPanel("Patient Outcome", selectInput("x_axis_death", "Select Patient Outcome", choices=c("DEATH"))),
+                        ### comparing characteristics vs outcomes
+                        
+                        tabPanel("Characteristics vs Outcomes",p("Here how baseline patient characteristics and measurements are associated with patient outcomes during the DIG trial can be explored."),
+                                 selectInput("outcomes_treatment", "Select Treatment Group:", choices = c("All", "Placebo", "Digoxin")),
+                                 ## numerical vs outcome
+                                 h3("Measurements vs Patient Outcomes"), p("Compare the distribution of baseline measurements between patients with different outcomes."),
+                                 fluidRow(column(width = 6, selectInput("outcome_measurement", "Select Measurement:",
+                                                                        choices = list("Demographics" = c("Age" = "AGE", "BMI" = "BMI"),
+                                                                                       "Heart Health" = c("Systolic blood pressure (mmHg)" = "SYSBP", "Diastolic blood pressure (mmHg)" = "DIABP", "Heart rate" = "HEARTRTE"),
+                                                                                       "Blood Measurement" = c("Serum creatinine" = "CREAT", "Serum Potassium" = "KLEVEL")))),
+                                          column(width = 6, selectInput("outcomes_num", "Select Patient Outcome:",
+                                                                        choices = c("Mortality" = "DEATH",
+                                                                                    "Hospitalisation" = "HOSP")))),
+                                 plotlyOutput("outcome_boxplot"), hr(),
+                                 ## Cat vs Outcomes
+                                 h3("Categorical Characteristics vs Patient Outcomes"), p("Compare the proportion of patients experiencing different outcomes according to their baseline characteristics."),
+                                 fluidRow(column(width = 6, selectInput("outcome_char", "Select Characteristic:",
+                                                                        choices = list("Demographics" = c("Sex" = "SEX", "Race" = "RACE"),
+                                                                                       "Heart Health" = c("NYHA Functional Class" = "FUNCTCLS"),
+                                                                                       "Medical History" = c("Diabetes" = "DIABETES", "Hypertension" = "HYPERTEN", "Previous Heart Attack" = "PREVMI", "ANgina" = "ANGINA"),
+                                                                                       "Signs and symptoms" = c("Shortness of breath at rest" = "RESTDYS", "Shortness of breath during activity" = "EXERTDYS", "Activity limitations" = "ACTLIMIT", "Peripheral swelling" = "PEDEMA", "Pulmonary crackles" = "RALES", "Elevated jugular venous pressure" = "ELEVJVP", "Additional heart sound(S3)" = "S3", "Pulmonary congestion" = "PULCONG" ),
+                                                                                       "Medication Use" = c("Potassium-sparing dieuretics" = "DIURETK", "Other diuretics" = "DIURET", "ACE inhibitors" = "ACEINHIB", "Nitrates" = "NITRATES", "Hydralazine" = "HYDRAL", "Other vasodilators" = "VASOD")))),
+                                          column(width = 6, selectInput("outcome_cat", "Select Patient Outcome:",
+                                                                        choices = c("Mortality" = "DEATH",
+                                                                                    "Hospitalisation" = "HOSP")))), plotlyOutput("outcomes_barplot"))))), 
 tabItem(tabName = "raw_data", h2("DIG Trial Raw Data"), 
         fluidRow(box(width=12, title="Raw DIG Trial Data", collapsible=TRUE,solidHeader=TRUE, DT::DTOutput("table2"))))))
 
