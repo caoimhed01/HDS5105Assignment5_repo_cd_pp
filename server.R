@@ -404,7 +404,8 @@ output$outcome_boxplot <- renderPlotly({
     scale_fill_manual(values = c("cyan2", "cyan4"))+
     labs(title = paste(variable_labels[input$outcome_measurement], "by", variable_labels[input$outcomes_num]),
                        x = variable_labels[input$outcome_measurement], y = variable_labels[input$outcomes_num])+
-           theme_minimal()
+           theme_minimal()+
+    theme(legend.position ="none")
 })
 
 ## cat vs outcomes
