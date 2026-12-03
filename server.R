@@ -79,8 +79,7 @@ function(input, output){
     homepageplot<-ggplot(dig.df, aes(x=TRTMT))+
       geom_bar(aes(y = after_stat(prop), group = 1), fill = c("cyan2", "darkblue"))+
       scale_y_continuous(labels = scales::label_percent()) +
-      labs(x = "Treatment group", y = "% of Participantsc in Treatment Groups")+
-      theme_minimal()
+      labs(x = "Treatment group", y = "% of Participantsc in Treatment Groups")
     ggplotly(homepageplot)
   })
 
@@ -156,7 +155,7 @@ output$clinicalPlot <- renderPlotly({
   
   ggplot(dig.df, aes(x = .data[[input$clinicalVariable]]))+
     geom_histogram(bins = 50, fill = "#81A1C1", colour = "white", na.rm = T)+
-    labs(x = variable_labels[input$clinicalVariable], y = "Number of Participants", title = variable_labels[input$clinicalVariable]) + theme_minimal()
+    labs(x = variable_labels[input$clinicalVariable], y = "Number of Participants", title = variable_labels[input$clinicalVariable])
 })
 output$NYHABox <- renderInfoBox({
   
@@ -172,8 +171,7 @@ output$nyhaPlot <- renderPlotly({
   ggplot(data.frame(nyha), aes(y = nyha))+
     geom_bar(fill = "#81A1C1", colour = "white")+
     scale_y_discrete(drop = F)+
-    labs(x = "Number of Participants", y = "NYHA Functional Class" )+
-    theme_minimal()
+    labs(x = "Number of Participants", y = "NYHA Functional Class" )
 })
 
 output$medicalHistoryPlot <- renderPlotly({
@@ -187,8 +185,7 @@ output$medicalHistoryPlot <- renderPlotly({
   ggplot(medHistory.df, aes(x=condition, y = percentage))+
     geom_col(fill = "#81A1C1", colour = "white")+
     scale_x_discrete(drop= F)+
-    labs(x= NULL, y = "Percentage of Participants (%)", title = "Diabetes and Hypertension at Baseline")+
-    theme_minimal()
+    labs(x= NULL, y = "Percentage of Participants (%)", title = "Diabetes and Hypertension at Baseline")
 })
 
 
@@ -216,8 +213,7 @@ output$history_plot <- renderPlotly({
     geom_col(fill = "#81A1C1", colour = "white")+
     labs(x= "Percentage of participants with condition (%)",
          y = NULL,
-         title= "Medical History at Baseline")+
-    theme_minimal()
+         title= "Medical History at Baseline")
 
   }) 
 
@@ -225,16 +221,15 @@ output$symptomsPlot <- renderPlotly({
   
   ggplot(dig.df, aes(y = factor(.data[[input$symptoms_selection]])))+
     geom_bar(fill = "#81A1C1", colour = "white") +
-    labs(x = "Number of Participants", y = variable_labels[input$symptoms_selection])+
-    theme_minimal()
+    labs(x = "Number of Participants", y = variable_labels[input$symptoms_selection])
 }
 )
 output$symptomsBox <- renderInfoBox({
   
   infoBox(title = "Signs and Symptoms Classification",value = tagList("Classification: 0-3", subtitle = br(), "0 - No sign/symptom", br(),
-                                                                      "1 - low level of sign/symptom", br(),
-                                                                      "2 - mild level of sign/symptom", br(),
-                                                                      "3 - sever level of sign/symptom"),
+                                                                      "1 - Low level of sign/symptom", br(),
+                                                                      "2 - Mild level of sign/symptom", br(),
+                                                                      "3 - Severe level of sign/symptom"),
           icon = icon("info-circle"),
           color = "light-blue")
 })
@@ -285,8 +280,7 @@ output$medicationPlot <- renderPlotly({
     ggplot(meds.df, aes(x = percentage, y = reorder(medication, percentage)))+
       geom_col(fill = "#81A1C1", colour = "white")+
       labs(x= "Percentage of Participants using medication(%)", y = NULL,
-           title= "Medication Use at Baseline")+
-      theme_minimal()
+           title= "Medication Use at Baseline")
 })
 
 
@@ -334,8 +328,7 @@ output$comp_scatter <- renderPlotly({
   ggplot(dig.df, aes(x = .data[[input$x_axis]], y = .data[[input$y_axis]]))+
     geom_point(colour = "#81a1c1", alpha = 0.5)+
                  labs(x = variable_labels[input$x_axis], y = variable_labels[input$y_axis],
-                      title = paste(variable_labels[input$x_axis], "vs", variable_labels[input$y_axis]))+
-                 theme_minimal()
+                      title = paste(variable_labels[input$x_axis], "vs", variable_labels[input$y_axis]))
                  
 })
 
@@ -346,9 +339,8 @@ output$comp_boxplot <- renderPlot({
     ggplot(aes(x= TRTMT, y = value, fill = TRTMT)) +
     geom_boxplot()+
     facet_wrap(~ Variable, scales = "free_y")+
-    labs(title = "Baseline Characteristics by Treatment Group", x = "Treatment Group", y = "Value") +
-    scale_fill_manual(values = c("cyan2", "cyan4"))+
-    theme_minimal()
+    labs(x = "Treatment Group", y = "Value") +
+    scale_fill_manual(values = c("cyan2", "cyan4"))
 })
 
 
@@ -367,8 +359,7 @@ output$char_comp <- renderPlot({
     geom_boxplot(colour = "black", na.rm = T)+
     scale_fill_manual(values = c("cyan2", "cyan4", "cyan", "cyan3"))+
     labs(title = paste(variable_labels[input$measurent_select], "by", variable_labels[input$char_select]),
-         x = variable_labels[input$char_select], y = variable_labels[input$measurent_select])+
-    theme_minimal()+
+         x = variable_labels[input$char_select], y = variable_labels[input$measurent_select])
     theme(legend.position ="none")
 })
 
@@ -391,8 +382,7 @@ output$cat_comp <- renderPlotly({
     scale_fill_manual(values = c("cyan2", "cyan4", "cyan", "cyan3"))+
     labs(title = paste(variable_labels[input$cat_y], "by", variable_labels[input$cat_x]),
          x= variable_labels[input$cat_x], y = "Percentage of Participants",
-         fill = variable_labels[input$cat_y])+
-    theme_minimal()
+         fill = variable_labels[input$cat_y])
 })
 
 ### Comparing Char vs Outcome
@@ -420,8 +410,7 @@ output$outcome_boxplot <- renderPlotly({
     geom_boxplot(colour = "black", na.rm = T)+
     scale_fill_manual(values = c("cyan2", "cyan4"))+
     labs(title = paste(variable_labels[input$outcome_measurement], "by", variable_labels[input$outcomes_num]),
-                       x = variable_labels[input$outcomes_num], y = variable_labels[input$outcome_measurement])+
-           theme_minimal()+
+                       x = variable_labels[input$outcomes_num], y = variable_labels[input$outcome_measurement])
     theme(legend.position ="none")
 })
 
@@ -469,9 +458,9 @@ output$outcomes_barplot <- renderPlotly({
     ggplot(aes(x= factor(.data[[input$outcome_char]]), fill = factor(.data[[input$outcome_cat]])))+
     geom_bar(position = "fill", colour = "white")+
     scale_y_continuous(labels = scales::label_percent())+
+    scale_fill_manual(values = c("cyan2", "cyan4"))+
     labs(title=paste(variable_labels[input$outcome_char], "by", variable_labels[input$outcome_cat]),
-         x= variable_labels[input$outcome_char], y = "Percentage of participants(%)", fill = variable_labels[input$outcome_cat])+
-    theme_minimal()
+         x= variable_labels[input$outcome_char], y = "Percentage of participants(%)", fill = variable_labels[input$outcome_cat])
     
 })
 
