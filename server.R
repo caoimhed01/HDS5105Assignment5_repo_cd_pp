@@ -153,10 +153,12 @@ ggplotly(bmi_plot)
 
 output$clinicalPlot <- renderPlotly({
   
-  ggplot(dig.df, aes(x = .data[[input$clinicalVariable]]))+
+  clinical_plot <- ggplot(dig.df, aes(x = .data[[input$clinicalVariable]]))+
     geom_histogram(bins = 50, fill = "#81A1C1", colour = "white", na.rm = T)+
     labs(x = variable_labels[input$clinicalVariable], y = "Number of Participants", title = variable_labels[input$clinicalVariable])
-})
+
+  ggplotly(clinical_plot)
+  })
 output$NYHABox <- renderInfoBox({
   
   infoBox(title = "NYHA Classification",value = tagList("The New York Association (NYHA) Functional Classification is used to classify the severity of heart failure based on how symptoms affect a patient's ability to perfom physical activity. Patients are classified into four classes (I-IV), ranging from no limitations during physical activity (Class I) to experiencing symptoms even at rest (Class IV)."),
@@ -168,10 +170,12 @@ output$nyhaPlot <- renderPlotly({
   nyha <- factor(dig.df$FUNCTCLS, levels = c(1,2,3,4), labels = c("I", "II", "III", "IV"),
                  ordered = T)
   
-  ggplot(data.frame(nyha), aes(y = nyha))+
+  nyha_plot <- ggplot(data.frame(nyha), aes(y = nyha))+
     geom_bar(fill = "#81A1C1", colour = "white")+
     scale_y_discrete(drop = F)+
     labs(x = "Number of Participants", y = "NYHA Functional Class" )
+  
+  ggplotly(nyha_plot)
 })
 
 output$medicalHistoryPlot <- renderPlotly({
@@ -359,7 +363,7 @@ output$char_comp <- renderPlot({
     geom_boxplot(colour = "black", na.rm = T)+
     scale_fill_manual(values = c("cyan2", "cyan4", "cyan", "cyan3"))+
     labs(title = paste(variable_labels[input$measurent_select], "by", variable_labels[input$char_select]),
-         x = variable_labels[input$char_select], y = variable_labels[input$measurent_select])
+         x = variable_labels[input$char_select], y = variable_labels[input$measurent_select])+
     theme(legend.position ="none")
 })
 
@@ -410,7 +414,7 @@ output$outcome_boxplot <- renderPlotly({
     geom_boxplot(colour = "black", na.rm = T)+
     scale_fill_manual(values = c("cyan2", "cyan4"))+
     labs(title = paste(variable_labels[input$outcome_measurement], "by", variable_labels[input$outcomes_num]),
-                       x = variable_labels[input$outcomes_num], y = variable_labels[input$outcome_measurement])
+                       x = variable_labels[input$outcomes_num], y = variable_labels[input$outcome_measurement])+
     theme(legend.position ="none")
 })
 
