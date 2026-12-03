@@ -11,7 +11,7 @@ library(shinydashboard)
 library(plotly)
 library(DT)
 
-
+dig.df <- read.csv("DIG-1.csv")
 
 ##start on UI#caoimhe##
 
@@ -82,7 +82,7 @@ tabItem(tabName = "Baseline_Characteristics",
 ### Heart and health tab
                   
                   tabPanel("Heart Health and Measurements", selectInput("clinicalVariable", "Select a measurement:", choices = c("Systolic blood pressure (mmHg)" = "SYSBP", "Diastolic blood pressure (mmHg)" = "DIABP", "Serum creatinine (mg/dL)" = "CREAT", "Heart Rate (beats/min)" = "HEARTRTE", "Serum Potassium (mg/dL)" = "KLEVEL" )) ,plotlyOutput("clinicalPlot"), 
-                           h3("NHYA Functional Class"), plotlyOutput("nyhaPlot")),
+                           h3("NHYA Functional Class"),fluidRow(infoBoxOutput("NYHABox", width=12)), plotlyOutput("nyhaPlot")),
 
 ### Signs and symptoms tab
 
@@ -138,7 +138,7 @@ tabItem(tabName = "comparing_characteristics", h2("Comparing the Data"), p("Here
                         
                         tabPanel("Participant Characteristics", h3("Comparing Participant Characteristics"), p("Here how clinical measurements differ between groups of participants can be explored."),
                                  selectInput("char_select", "Select a characteristic:", choices = c("Sex" = "SEX", "Diabetes" = "DIABETES", "Hypertension" = "HYPERTEN", "NYHA Functional Class" = "FUNCTCLS")),
-                                 selectInput("measurent_select", "Select a measurement:", choices = c("Age" = "AGE","BMI" = "BMI", "Systolic blood pressure" = "SYSBP", "Diastolic blood pressure" = "DIABP", "Heart rate" = "HEARTRTE", "Serum creatinine" = "CREAT", "Serum Potassium" = "KLEVEL")), plotOutput("char_comp")),
+                                 selectInput("measurent_select", "Select a measurement:", choices = c("Age" = "AGE","BMI" = "BMI", "Systolic blood pressure" = "SYSBP", "Diastolic blood pressure" = "DIABP", "Heart rate" = "HEARTRTE", "Serum creatinine" = "CREAT", "Serum Potassium" = "KLEVEL")), plotOutput("char_comp"))
         
 
 
@@ -172,9 +172,9 @@ tabItem(tabName = "patient_outcomes", h2("Patient Outcomes"),
                                                                                        "Medication Use" = c("Potassium-sparing dieuretics" = "DIURETK", "Other diuretics" = "DIURET", "ACE inhibitors" = "ACEINHIB", "Nitrates" = "NITRATES", "Hydralazine" = "HYDRAL", "Other vasodilators" = "VASOD")))),
                                           column(width = 6, selectInput("outcome_cat", "Select Patient Outcome:",
                                                                         choices = c("Mortality" = "DEATH",
-                                                                                    "Hospitalisation" = "HOSP")))), plotlyOutput("outcomes_barplot"))))), 
+                                                                                    "Hospitalisation" = "HOSP")))), plotlyOutput("outcomes_barplot")))), 
 tabItem(tabName = "raw_data", h2("DIG Trial Raw Data"), 
-        fluidRow(box(width=12, title="Raw DIG Trial Data", collapsible=TRUE,solidHeader=TRUE, DT::DTOutput("table2"))))))
+        fluidRow(box(width=12, title="Raw DIG Trial Data", collapsible=TRUE,solidHeader=TRUE, DT::DTOutput("table2")))))))
 
 
 #ui#

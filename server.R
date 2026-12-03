@@ -157,6 +157,12 @@ output$clinicalPlot <- renderPlotly({
     geom_histogram(bins = 50, fill = "#81A1C1", colour = "white", na.rm = T)+
     labs(x = variable_labels[input$clinicalVariable], y = "Number of Participants", title = variable_labels[input$clinicalVariable]) + theme_minimal()
 })
+output$NYHABox <- renderInfoBox({
+  
+  infoBox(title = "NYHA Classification",value = tagList("The New York Association (NYHA) Functional Classification is used to classify the severity of heart failure based on how symptoms affect a patient's ability to perfom physical activity. Patients are classified into four classes (I-IV), ranging from no limitations during physical activity (Class I) to experiencing symptoms even at rest (Class IV)."),
+          icon = icon("info-circle"),
+          color = "light-blue")
+})
 
 output$nyhaPlot <- renderPlotly({
   nyha <- factor(dig.df$FUNCTCLS, levels = c(1,2,3,4), labels = c("I", "II", "III", "IV"),
