@@ -82,7 +82,7 @@ tabItem(tabName = "Baseline_Characteristics",
 ### Heart and health tab
                   
                   tabPanel("Heart Health and Measurements", selectInput("clinicalVariable", "Select a measurement:", choices = c("Systolic blood pressure (mmHg)" = "SYSBP", "Diastolic blood pressure (mmHg)" = "DIABP", "Serum creatinine (mg/dL)" = "CREAT", "Heart Rate (beats/min)" = "HEARTRTE", "Serum Potassium (mg/dL)" = "KLEVEL" )) ,plotlyOutput("clinicalPlot"), 
-                           h3("NHYA Functional Class"),fluidRow(infoBoxOutput("NYHABox", width=12)), plotlyOutput("nyhaPlot")),
+                           h3("NYHA Functional Class"),fluidRow(infoBoxOutput("NYHABox", width=12)), plotlyOutput("nyhaPlot")),
 
 ### Signs and symptoms tab
 
