@@ -70,9 +70,12 @@ variable_labels <- c(AGE = "Age (years)", BMI = "BMI (kg/m²)",
                      ANGINA = "Angina", DIURETK = "Potassium-sparing diuretics", DIURET = "Other Diuretics", ACEINHIB = "ACE inhibitors",
                      NITRATES = "Nitrates", HYDRAL = "Hydralazine", VASOD = "Other Vasodilators", CVD = "Cardiovascular Disease", WHF = "Worsening Heart Failure",
                      EJF_PER = "Ejection Fraction (%)", CVD = "Cardiovascular Disease Hospitalistaion", WHF = "Worsening Heart Failure Hospitalisation")  
-
-### Server Home Page  - Pietro##
 function(input, output){
+  observeEvent(input$searchButton, {
+    print(input$searchText)
+  })
+### Server Home Page  - Pietro##
+
 ##slider for homepage##
 age_range <- reactive({ 
   subset(dig.df, AGE >= input$slider[1] & AGE <= input$slider[2])
@@ -306,6 +309,10 @@ demographics_page<-reactive({
     demographics.df <- demographics.df%>%
       filter(SEX == input$SEX)
     
+  }
+  if(input$RACE !="All"){
+    demographics.df<-demographics.df%>%
+      filter(RACE==input$RACE)
   }
   demographics.df%>%
     filter(BMI>= input$BMI[1] & BMI<= input$BMI[2])%>%
