@@ -66,7 +66,9 @@ variable_labels <- c(AGE = "Age (years)", BMI = "BMI (kg/m²)",
                      FUNCTCLS = "NYHA Functional Class", TRTMT = " Treatment Group", RESTDYS= "Shortness of breath at rest" , 
                      EXERTDYS = "Shortness of breath during activity" , ACTLIMIT = "Activity limitations" , PEDEMA = "Peripherical swelling" , 
                      RALES = "Pulmonary crackles" , ELEVJVP ="Elevated jugular venous pressure" , S3 = "Additional heart sound(S3)" , 
-                     PULCONG = "Pulmonary congestion")
+                     PULCONG = "Pulmonary congestion", DEATH = "Mortality", HOSP = "Hospitalisation", RACE = "Race", PREVMI = "Previous Heart Attack",
+                     ANGINA = "Angina", DIURETK = "Potassium-sparing diuretics", DIURET = "Other Diuretics", ACEINHIB = "ACE inhibitors",
+                     NITRATES = "Nitrates", HYDRAL = "Hydralazine", VASOD = "Other Vasodilators", CVD = "Cardiovascular Disease", WHF = "Worsening Heart Failure")  
 
 ### Server Home Page  - Pietro##
 ##plot for homepage ##
@@ -376,9 +378,84 @@ output$cat_comp <- renderPlotly({
     theme_minimal()
 })
 
+### Comparing Char vs Outcome
 
 
+outcomes_data <- reactive({
+  outcomes.df <- dig.df
+  if(input$outcomes_treatment != "All"
+  ){
+    outcomes.df <- outcomes.df%>%
+      filter(TRTMT == input$outcomes_treatment)
+      
+  }
+  outcomes.df
+})
 
+
+## num vs outcome
+output$outcome_boxplot <- renderPlotly({
+  outcomes_data()%>%
+    filter(!is.na(.data[[input$outcomes_num]]))%>%
+    
+    ggplot(aes(x = factor(.data[[input$outcomes_num]]), y = .data[[input$outcome_measurement]],
+               fill = factor(.data[[input$outcomes_num]])))+
+    geom_boxplot(colour = "black", na.rm = T)+
+    scale_fill_manual(values = c("cyan2", "cyan4"))+
+    labs(title = paste(variable_labels[input$outcome_measurement], "by", variable_labels[input$outcomes_num]),
+                       x = variable_labels[input$outcome_measurement], y = variable_labels[input$outcomes_num])+
+           theme_minimal()
+})
+
+## cat vs outcomes
+
+output$outcomes_barplot <- renderPlotly({
+  outcomes_cat.df <- dig.df%>%
+    mutate(HYPERTEN = factor(HYPERTEN, 
+                             levels=c(0,1), 
+                             labels=c("No", "Yes")),
+           DIABETES = factor(DIABETES, 
+                             levels=c(0,1), 
+                             labels=c("No", "Yes")),
+           PREVMI = factor(PREVMI, 
+                          levels=c(0,1), 
+                          labels=c("No", "Yes")),
+            ANGINA = factor(ANGINA, 
+                            levels=c(0,1), 
+                            labels=c("No", "Yes")),
+           FUNCTCLS = factor(FUNCTCLS, 
+                             levels=c(1,2,3,4), 
+                             labels=c("I", "II", "III", "IV")),
+           DIURETK = factor(DIURETK, 
+                             levels=c(0,1), 
+                             labels=c("No", "Yes")),
+           DIURET = factor(DIURET, 
+                           levels=c(0,1), 
+                           labels=c("No", "Yes")),
+           ACEINHIB = factor(ACEINHIB, 
+                             levels=c(0,1), 
+                             labels=c("No", "Yes")),
+           NITRATES = factor(NITRATES, 
+                             levels=c(0,1), 
+                             labels=c("No", "Yes")),
+           HYDRAL = factor(HYDRAL, 
+                           levels=c(0,1), 
+                           labels=c("No", "Yes")),
+           VASOD = factor(VASOD, 
+                           levels=c(0,1), 
+                           labels=c("No", "Yes")),
+           )
+  outcomes_cat.df%>%
+    filter(!is.na(.data[[input$outcome_char]]),
+           !is.na(.data[[input$outcome_cat]]))%>%
+    ggplot(aes(x= factor(.data[[input$outcome_char]]), fill = factor(.data[[input$outcome_cat]])))+
+    geom_bar(position = "fill", colour = "white")+
+    scale_y_continuous(labels = scales::label_percent())+
+    labs(title=paste(variable_labels[input$outcome_char], "by", variable_labels[input$outcome_cat]),
+         x= variable_labels[input$outcome_char], y = "Percentage of participants(%)", fill = variable_labels[input$outcome_cat])+
+    theme_minimal()
+    
+})
 
 ### Patient Outcome Server Page  - 
 ###raw data page##
