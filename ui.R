@@ -81,7 +81,7 @@ tabItem(tabName = "Baseline_Characteristics",
 
 ### Heart and health tab
                   
-                  tabPanel("Heart Health and Measurements", selectInput("clinicalVariable", "Select a measurement:", choices = c("Systolic blood pressure (mmHg)" = "SYSBP", "Diastolic blood pressure (mmHg)" = "DIABP", "Serum creatinine (mg/dL)" = "CREAT", "Heart Rate (beats/min)" = "HEARTRTE", "Serum Potassium (mg/dL)" = "KLEVEL" )) ,plotlyOutput("clinicalPlot"), 
+                  tabPanel("Heart Health and Measurements", selectInput("clinicalVariable", "Select a measurement:", choices = c("Ejection Fraction (%)" = "EJF_PER" , "Systolic blood pressure (mmHg)" = "SYSBP", "Diastolic blood pressure (mmHg)" = "DIABP", "Serum creatinine (mg/dL)" = "CREAT", "Heart Rate (beats/min)" = "HEARTRTE", "Serum Potassium (mg/dL)" = "KLEVEL" )) ,plotlyOutput("clinicalPlot"), 
                            h3("NYHA Functional Class"),fluidRow(infoBoxOutput("NYHABox", width=12)), plotlyOutput("nyhaPlot")),
 
 ### Signs and symptoms tab
@@ -122,8 +122,8 @@ tabItem(tabName = "comparing_characteristics", h2("Comparing the Data"), p("Here
                         
 ###Comparing measurements 
                         
-                        tabPanel("Comparing Measurements", selectInput("x_axis", "Select first measurement:", choices = c("Age" = "AGE","BMI" = "BMI", "Systolic blood pressure" = "SYSBP", "DIastolic blood pressure" = "DIABP", "Heart rate" = "HEARTRTE", "Serum creatinine" = "CREAT", "Serum Potassium" = "KLEVEL")),
-                                  selectInput("y_axis", "Select second measurement:", choices = c("Age" = "AGE","BMI" = "BMI", "Systolic blood pressure" = "SYSBP", "Diastolic blood pressure" = "DIABP", "Heart rate" = "HEARTRTE", "Serum creatinine" = "CREAT", "Serum Potassium" = "KLEVEL"), selected = "BMI"), plotlyOutput("comp_scatter"), plotOutput("comp_boxplot")),
+                        tabPanel("Comparing Measurements", selectInput("x_axis", "Select first measurement:", choices = c("Ejection Fraction (%)" = "EJF_PER" ,"Age" = "AGE","BMI" = "BMI", "Systolic blood pressure" = "SYSBP", "DIastolic blood pressure" = "DIABP", "Heart rate" = "HEARTRTE", "Serum creatinine" = "CREAT", "Serum Potassium" = "KLEVEL")),
+                                  selectInput("y_axis", "Select second measurement:", choices = c("Ejection Fraction (%)" = "EJF_PER" ,"Age" = "AGE","BMI" = "BMI", "Systolic blood pressure" = "SYSBP", "Diastolic blood pressure" = "DIABP", "Heart rate" = "HEARTRTE", "Serum creatinine" = "CREAT", "Serum Potassium" = "KLEVEL"), selected = "BMI"), plotlyOutput("comp_scatter"), plotOutput("comp_boxplot")),
                 
 
 
@@ -138,7 +138,7 @@ tabItem(tabName = "comparing_characteristics", h2("Comparing the Data"), p("Here
                         
                         tabPanel("Participant Characteristics", h3("Comparing Participant Characteristics"), p("Here how clinical measurements differ between groups of participants can be explored."),
                                  selectInput("char_select", "Select a characteristic:", choices = c("Sex" = "SEX", "Diabetes" = "DIABETES", "Hypertension" = "HYPERTEN", "NYHA Functional Class" = "FUNCTCLS")),
-                                 selectInput("measurent_select", "Select a measurement:", choices = c("Age" = "AGE","BMI" = "BMI", "Systolic blood pressure" = "SYSBP", "Diastolic blood pressure" = "DIABP", "Heart rate" = "HEARTRTE", "Serum creatinine" = "CREAT", "Serum Potassium" = "KLEVEL")), plotOutput("char_comp"))
+                                 selectInput("measurent_select", "Select a measurement:", choices = c("Ejection Fraction (%)" = "EJF_PER" ,"Age" = "AGE","BMI" = "BMI", "Systolic blood pressure" = "SYSBP", "Diastolic blood pressure" = "DIABP", "Heart rate" = "HEARTRTE", "Serum creatinine" = "CREAT", "Serum Potassium" = "KLEVEL")), plotOutput("char_comp"))
         
 
 
@@ -156,7 +156,7 @@ tabItem(tabName = "patient_outcomes", h2("Patient Outcomes"),
                                  h3("Measurements vs Patient Outcomes"), p("Compare the distribution of baseline measurements between patients with different outcomes."),
                                  fluidRow(column(width = 6, selectInput("outcome_measurement", "Select Measurement:",
                                                                         choices = list("Demographics" = c("Age" = "AGE", "BMI" = "BMI"),
-                                                                                       "Heart Health" = c("Systolic blood pressure (mmHg)" = "SYSBP", "Diastolic blood pressure (mmHg)" = "DIABP", "Heart rate" = "HEARTRTE"),
+                                                                                       "Heart Health" = c("Ejection Fraction (%)" = "EJF_PER" ,"Systolic blood pressure (mmHg)" = "SYSBP", "Diastolic blood pressure (mmHg)" = "DIABP", "Heart rate" = "HEARTRTE"),
                                                                                        "Blood Measurement" = c("Serum creatinine" = "CREAT", "Serum Potassium" = "KLEVEL")))),
                                           column(width = 6, selectInput("outcomes_num", "Select Patient Outcome:",
                                                                         choices = c("Mortality" = "DEATH",

@@ -68,7 +68,8 @@ variable_labels <- c(AGE = "Age (years)", BMI = "BMI (kg/m²)",
                      RALES = "Pulmonary crackles" , ELEVJVP ="Elevated jugular venous pressure" , S3 = "Additional heart sound(S3)" , 
                      PULCONG = "Pulmonary congestion", DEATH = "Mortality", HOSP = "Hospitalisation", RACE = "Race", PREVMI = "Previous Heart Attack",
                      ANGINA = "Angina", DIURETK = "Potassium-sparing diuretics", DIURET = "Other Diuretics", ACEINHIB = "ACE inhibitors",
-                     NITRATES = "Nitrates", HYDRAL = "Hydralazine", VASOD = "Other Vasodilators", CVD = "Cardiovascular Disease", WHF = "Worsening Heart Failure")  
+                     NITRATES = "Nitrates", HYDRAL = "Hydralazine", VASOD = "Other Vasodilators", CVD = "Cardiovascular Disease", WHF = "Worsening Heart Failure",
+                     EJF_PER = "Ejection Fraction (%)")  
 
 ### Server Home Page  - Pietro##
 ##plot for homepage ##
@@ -341,7 +342,7 @@ output$comp_scatter <- renderPlotly({
 output$comp_boxplot <- renderPlot({
   dig.df %>%
     filter(KLEVEL < 10)%>%
-    gather(key = "Variable", value= "value", AGE, BMI, KLEVEL, CREAT, DIABP, SYSBP)%>%
+    gather(key = "Variable", value= "value", AGE, BMI, KLEVEL, CREAT, DIABP, SYSBP, EJF_PER)%>%
     ggplot(aes(x= TRTMT, y = value, fill = TRTMT)) +
     geom_boxplot()+
     facet_wrap(~ Variable, scales = "free_y")+
@@ -419,7 +420,7 @@ output$outcome_boxplot <- renderPlotly({
     geom_boxplot(colour = "black", na.rm = T)+
     scale_fill_manual(values = c("cyan2", "cyan4"))+
     labs(title = paste(variable_labels[input$outcome_measurement], "by", variable_labels[input$outcomes_num]),
-                       x = variable_labels[input$outcome_measurement], y = variable_labels[input$outcomes_num])+
+                       x = variable_labels[input$outcomes_num], y = variable_labels[input$outcome_measurement])+
            theme_minimal()+
     theme(legend.position ="none")
 })
@@ -427,7 +428,7 @@ output$outcome_boxplot <- renderPlotly({
 ## cat vs outcomes
 
 output$outcomes_barplot <- renderPlotly({
-  outcomes_cat.df <- dig.df%>%
+  outcomes_cat.df <- outcomes_data()%>%
     mutate(HYPERTEN = factor(HYPERTEN, 
                              levels=c(0,1), 
                              labels=c("No", "Yes")),
