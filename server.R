@@ -134,13 +134,13 @@ ggplotly(age_plot)
 
 ##sex plotly##
 output$sexPlot<- renderPlotly({
-  sex_plot<-ggplot(dig.df, mapping=aes(x=TRTMT, fill=SEX))+geom_bar(alpha=1, position="dodge")+labs(x="Treatment group", y="Number of Participants", fill="Sex")+scale_fill_manual(values=c("darkblue", "lightpink"))+theme_classic()
+  sex_plot<-ggplot(dig.df, mapping=aes(x=TRTMT, fill=SEX))+geom_bar(alpha=1, position="dodge")+labs(x="Treatment group", y="Number of Participants", fill="Sex")+scale_fill_manual(values=c("darkblue", "lightpink"))
 ggplotly(sex_plot)
 })
 
 ##race plotly##
 output$racePlot<-renderPlotly({
- race_plottt<- ggplot(dig.df,mapping=aes(x=TRTMT, fill=RACE))+geom_bar(alpha=1, position="dodge")+labs(x="Treatment group", y="Number of Participants", fill="Race")+scale_fill_manual(values=c("navy", "lightblue2"))+theme_minimal()
+ race_plottt<- ggplot(dig.df,mapping=aes(x=TRTMT, fill=RACE))+geom_bar(alpha=1, position="dodge")+labs(x="Treatment group", y="Number of Participants", fill="Race")+scale_fill_manual(values=c("navy", "lightblue2"))
 ggplotly(race_plottt)
 })
 ##bmi plotly##
