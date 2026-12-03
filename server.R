@@ -72,17 +72,7 @@ variable_labels <- c(AGE = "Age (years)", BMI = "BMI (kg/m²)",
                      EJF_PER = "Ejection Fraction (%)", CVD = "Cardiovascular Disease Hospitalistaion", WHF = "Worsening Heart Failure Hospitalisation")  
 
 ### Server Home Page  - Pietro##
-##plot for homepage ##
-
 function(input, output){
-  output$Proportion_of_Participants <- renderPlotly({
-    homepageplot<-ggplot(dig.df, aes(x=TRTMT))+
-      geom_bar(aes(y = after_stat(prop), group = 1), fill = c("cyan2", "darkblue"))+
-      scale_y_continuous(labels = scales::label_percent()) +
-      labs(x = "Treatment group", y = "% of Participantsc in Treatment Groups")
-    ggplotly(homepageplot)
-  })
-
 ##slider for homepage##
 age_range <- reactive({ 
   subset(dig.df, AGE >= input$slider[1] & AGE <= input$slider[2])
@@ -123,6 +113,18 @@ output$digoxinBox <- renderInfoBox({
   infoBox( title = "Digoxin", value = percentage, icon = icon("pills"), color = "blue" ,fill = T)
 })
 
+
+
+##plot for homepage ##
+
+  output$Proportion_of_Participants <- renderPlotly({
+    homepageplot<-ggplot(age_range(), aes(x=TRTMT))+
+      geom_bar(aes(y = after_stat(prop), group = 1), fill = c("cyan2", "darkblue"))+
+      scale_y_continuous(labels = scales::label_percent()) +
+      labs(x = "Treatment group", y = "% of Participantsc in Treatment Groups")
+    ggplotly(homepageplot)
+  })
+  
 ### Participants Page Server -Caoimhe
 ##age plotly##
 output$agePlot<- renderPlotly({
