@@ -192,7 +192,7 @@ tabPanel("Participant overall Death", p("Here you can explore the participants o
                          radioButtons(inputId="RACE_overall", label="Select Participant Race:", choices=c("All","White", "Nonwhite")),
                          radioButtons(inputId="SEX_overall", label="Seclect Participant Sex:", choices=c("All", "Male", "Female"))), 
                   column(width=8, box(width=12, title ="Bar chart of Participant Overall Deaths.", collapsible=TRUE,background="light-blue", solidHeader = TRUE, 
-                                      plotlyOutput("overallmortality"), p("Figure 20: The barchart displays the participants overall cause of death following the trial. The number one cause of death was worsening heart failure, [2] other cardic reasons, [3] other vascular reasons, [4] unknown and [5] non-cardic and non-vascular, this is as per the offical article on the effects of digoxin on mortality (The Digitalis Investigation Group(1997))"))))))))))
+                                      plotlyOutput("overallmortality"), p("Figure 20: The barchart displays the participants overall cause of death following the trial. The number [1] cause of death was worsening heart failure, [2] other cardic reasons, [3] other vascular reasons, [4] unknown and [5] non-cardic and non-vascular, this is as per the offical article on the effects of digoxin on mortality (The Digitalis Investigation Group(1997))"))))))))))
 
 
 #ui#
