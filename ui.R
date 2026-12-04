@@ -124,7 +124,7 @@ tabItem(tabName = "comparing_characteristics", h2("Comparing the Data"), p("Here
 ###Comparing measurements 
                         
                         tabPanel("Comparing Measurements", selectInput("x_axis", "Select first measurement:", choices = c("Ejection Fraction (%)" = "EJF_PER" ,"Age" = "AGE","BMI" = "BMI", "Systolic blood pressure" = "SYSBP", "DIastolic blood pressure" = "DIABP", "Heart rate" = "HEARTRTE", "Serum creatinine" = "CREAT", "Serum Potassium" = "KLEVEL")),
-                                  selectInput("y_axis", "Select second measurement:", choices = c("Ejection Fraction (%)" = "EJF_PER" ,"Age" = "AGE","BMI" = "BMI", "Systolic blood pressure" = "SYSBP", "Diastolic blood pressure" = "DIABP", "Heart rate" = "HEARTRTE", "Serum creatinine" = "CREAT", "Serum Potassium" = "KLEVEL"), selected = "BMI"), plotlyOutput("comp_scatter"), p("Figure 13: Each point represents an individual participant, allowing the relationship between the two selected measurements"), hr(), h3("Baseline Characteristics by Treatment Group", plotlyOutput("comp_boxplot"), p("The boxplots compare the distribution of selected clinical measurements between the Placebo and Digoxin treatment groups."))),
+                                  selectInput("y_axis", "Select second measurement:", choices = c("Ejection Fraction (%)" = "EJF_PER" ,"Age" = "AGE","BMI" = "BMI", "Systolic blood pressure" = "SYSBP", "Diastolic blood pressure" = "DIABP", "Heart rate" = "HEARTRTE", "Serum creatinine" = "CREAT", "Serum Potassium" = "KLEVEL"), selected = "BMI"), plotlyOutput("comp_scatter"), p("Figure 13: Each point represents an individual participant, allowing the relationship between the two selected measurements"), hr(), h3("Baseline Characteristics by Treatment Group"), plotlyOutput("comp_boxplot"), p("Figure 14: The boxplots compare the distribution of selected clinical measurements between the Placebo and Digoxin treatment groups.")),
                 
 
 
@@ -133,13 +133,13 @@ tabItem(tabName = "comparing_characteristics", h2("Comparing the Data"), p("Here
 
                         tabPanel("Categorical Comparisons", h3("Comparing Categorical Characteristics"), p("Here the relationship between different participant characteristics can be explored."),
                                   selectInput("cat_x", "Select first characteristic:", choices = c("Sex" = "SEX", "Diabetes" = "DIABETES", "Hypertension" = "HYPERTEN", "NYHA Functional Class" = "FUNCTCLS", "Treatment Group" = "TRTMT")),
-                                  selectInput("cat_y", "Select second characteristic:", choices = c("Sex" = "SEX", "Diabetes" = "DIABETES", "Hypertension" = "HYPERTEN", "NYHA Functional Class" = "FUNCTCLS", "Treatment Group" = "TRTMT"), selected = "DIABETES"), plotlyOutput("cat_comp"), p("Figure 14: The chart displays the percentage distribution of one selected categorical characteristic across the categories of another characteristic.")),        
+                                  selectInput("cat_y", "Select second characteristic:", choices = c("Sex" = "SEX", "Diabetes" = "DIABETES", "Hypertension" = "HYPERTEN", "NYHA Functional Class" = "FUNCTCLS", "Treatment Group" = "TRTMT"), selected = "DIABETES"), plotlyOutput("cat_comp"), p("Figure 15: The chart displays the percentage distribution of one selected categorical characteristic across the categories of another characteristic.")),        
 ### comparing Characteristics
                         
                         
                         tabPanel("Participant Characteristics", h3("Comparing Participant Characteristics"), p("Here how clinical measurements differ between groups of participants can be explored."),
                                  selectInput("char_select", "Select a characteristic:", choices = c("Sex" = "SEX", "Diabetes" = "DIABETES", "Hypertension" = "HYPERTEN", "NYHA Functional Class" = "FUNCTCLS")),
-                                 selectInput("measurent_select", "Select a measurement:", choices = c("Ejection Fraction (%)" = "EJF_PER" ,"Age" = "AGE","BMI" = "BMI", "Systolic blood pressure" = "SYSBP", "Diastolic blood pressure" = "DIABP", "Heart rate" = "HEARTRTE", "Serum creatinine" = "CREAT", "Serum Potassium" = "KLEVEL")), plotOutput("char_comp"), p("Figure 15: The boxplots compare the distribution of the selected numerical measurement between the different participant groups."))
+                                 selectInput("measurent_select", "Select a measurement:", choices = c("Ejection Fraction (%)" = "EJF_PER" ,"Age" = "AGE","BMI" = "BMI", "Systolic blood pressure" = "SYSBP", "Diastolic blood pressure" = "DIABP", "Heart rate" = "HEARTRTE", "Serum creatinine" = "CREAT", "Serum Potassium" = "KLEVEL")), plotOutput("char_comp"), p("Figure 16: The boxplots compare the distribution of the selected numerical measurement between the different participant groups."))
         
 
 
@@ -155,7 +155,7 @@ tabItem(tabName = "_outcomes", h2("Participant Outcomes"), p("On this page you c
                                  radioButtons(inputId="RACE_outcome", label="Select Participant Race:", choices=c("All","White", "Nonwhite")),
                                 radioButtons(inputId="SEX_outcome", label="Select Participant Sex:", choices=c("All", "Male", "Female"))), 
                         column(width=8, box(width=12, title ="Bar chart of Participant Outcomes", collapsible=TRUE,background="light-blue", solidHeader = TRUE, 
-                                            plotlyOutput("outcomeplot1"), p("Figure 16: The barchart displays the participants overall outcomes following the trial."))))),
+                                            plotlyOutput("outcomeplot1"), p("Figure 17: The barchart displays the participants overall outcomes following the trial."))))),
                         ### comparing characteristics vs outcomes
                         tabPanel("Characteristics vs Outcomes",
                                  p("Here how baseline participant characteristics and measurements are associated with participant outcomes during the DIG trial can be explored."),
@@ -173,7 +173,7 @@ tabItem(tabName = "_outcomes", h2("Participant Outcomes"), p("On this page you c
                                                                         choices = c("Mortality" = "DEATH",
                                                                                     "Hospitalisation" = "HOSP", "Cardiovascular Disease" = "CVD",
                                                                                     "Worsening Heart Failure" = "WHF")))),
-                                 plotlyOutput("outcome_boxplot"), p("Figure 17: The boxplots compare baseline measurements between participants who experienced different participant outcomes during the trial."), hr(),
+                                 plotlyOutput("outcome_boxplot"), p("Figure 18: The boxplots compare baseline measurements between participants who experienced different participant outcomes during the trial."), hr(),
                                  ## Cat vs Outcomes
                                  h3("Categorical Characteristics vs Participant Outcomes"), p("Compare the proportion of participants experiencing different outcomes according to their baseline characteristics."),
                                  fluidRow(column(width = 6, selectInput("outcome_char", "Select Characteristic:",
@@ -185,14 +185,14 @@ tabItem(tabName = "_outcomes", h2("Participant Outcomes"), p("On this page you c
                                           column(width = 6, selectInput("outcome_cat", "Select Participant Outcome:",
                                                                         choices = c("Mortality" = "DEATH",
                                                                                     "Hospitalisation" = "HOSP", "Cardiovascular Disease" = "CVD",
-                                                                                    "Worsening Heart Failure" = "WHF")))), plotlyOutput("outcomes_barplot"), p("Figure 18: The chart displays the percentage of participants experiencing each selected outcome across the categories of the chosen baseline characteristic.")),
+                                                                                    "Worsening Heart Failure" = "WHF")))), plotlyOutput("outcomes_barplot"), p("Figure 19: The chart displays the percentage of participants experiencing each selected outcome across the categories of the chosen baseline characteristic.")),
 tabPanel("Participant overall Death", p("Here you can explore the participants overall deaths within the trial."), 
          fluidRow(column(width=4, 
                          selectInput(inputId="TRTMT_overall", label="Select Treatment Group:", choices=c("All", "Placebo", "Digoxin"), multiple=FALSE), 
                          radioButtons(inputId="RACE_overall", label="Select Participant Race:", choices=c("All","White", "Nonwhite")),
                          radioButtons(inputId="SEX_overall", label="Seclect Participant Sex:", choices=c("All", "Male", "Female"))), 
                   column(width=8, box(width=12, title ="Bar chart of Participant Overall Deaths.", collapsible=TRUE,background="light-blue", solidHeader = TRUE, 
-                                      plotlyOutput("overallmortality"), p("Figure 19: The barchart displays the participants overall cause of death following the trial."))))))))))
+                                      plotlyOutput("overallmortality"), p("Figure 20: The barchart displays the participants overall cause of death following the trial."))))))))))
 
 
 #ui#
