@@ -166,7 +166,7 @@ output$clinicalPlot <- renderPlotly({
   })
 output$NYHABox <- renderInfoBox({
   
-  infoBox(title = "NYHA Classification",value = tagList("The New York Association (NYHA) Functional Classification is used to classify the severity of heart failure based on how symptoms affect a patient's ability to perfom physical activity. Patients are classified into four classes (I-IV), ranging from no limitations during physical activity (Class I) to experiencing symptoms even at rest (Class IV)."),
+  infoBox(title = "NYHA Classification",value = tagList("The New York Association (NYHA) Functional Classification is used to classify the severity of heart failure based on how symptoms affect a patient's ability to perfom physical activity. Participants are classified into four classes (I-IV), ranging from no limitations during physical activity (Class I) to experiencing symptoms even at rest (Class IV)."),
           icon = icon("info-circle"),
           color = "light-blue")
 })
@@ -494,6 +494,10 @@ outcomeplot_page<-reactive({
     outcomeplotpage.df <- outcomeplotpage.df%>%
       filter(RACE == input$RACE_outcome)
     
+  }
+  if(input$SEX_outcome !="All"){
+    outcomeplotpage.df<-outcomeplotpage.df%>%
+      filter(SEX == input$SEX_outcome)
   }
   outcomeplotpage.df
 })
