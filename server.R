@@ -345,15 +345,16 @@ output$comp_scatter <- renderPlotly({
                  
 })
 
-output$comp_boxplot <- renderPlot({
+output$comp_boxplot <- renderPlotly({
   dig.df %>%
     filter(KLEVEL < 10)%>%
     gather(key = "Variable", value= "value", AGE, BMI, KLEVEL, CREAT, DIABP, SYSBP, EJF_PER)%>%
-    ggplot(aes(x= TRTMT, y = value, fill = TRTMT)) +
+    boxplot_comp<- ggplot(aes(x= TRTMT, y = value, fill = TRTMT)) +
     geom_boxplot()+
     facet_wrap(~ Variable, scales = "free_y")+
     labs(x = "Treatment Group", y = "Value") +
     scale_fill_manual(values = c("cyan2", "cyan4"))
+    ggplotly(boxplot_comp)
 })
 
 
@@ -389,7 +390,7 @@ output$cat_comp <- renderPlotly({
   cat.df%>%
     filter(!is.na(.data[[input$cat_x]]),
            !is.na(.data[[input$cat_y]]))%>%
-    ggplot(aes(x= factor(.data[[input$cat_x]]), fill =factor(.data[[input$cat_y]])))+
+   ggplot(aes(x= factor(.data[[input$cat_x]]), fill =factor(.data[[input$cat_y]])))+
     geom_bar(position = "fill", colour ="white")+
     scale_y_continuous(labels= scales::label_percent())+
     scale_fill_manual(values = c("cyan2", "cyan4", "cyan", "cyan3"))+
@@ -479,13 +480,32 @@ output$outcomes_barplot <- renderPlotly({
     
 })
 
-
-
-
-###raw data page##
-output$table3<- DT::renderDT({
-  dig.df
+outcomeplot_page<-reactive({
+  
+  outcomeplotpage.df <- dig.df%>%
+  filter(DEATH==input$DEATH_outcome)
+  
+  if(input$TRTMT_outcome != "All"){
+    outcomeplotpage.df <- outcomeplotpage.df%>%
+      filter(TRTMT == input$TRTMT_outcome)
+  }
+  
+  if(input$RACE_outcome != "All"){
+    outcomeplotpage.df <- outcomeplotpage.df%>%
+      filter(RACE == input$RACE_outcome)
+    
+  }
+  outcomeplotpage.df
 })
+
+output$outcomeplot1<-renderPlotly({
+  outcome_1<- ggplot(data=outcomeplot_page(), aes(x=TRTMT, fill=TRTMT))+
+    geom_bar(apha=1, position="dodge")+labs(title="Overall Patient Outcomes", x="Treatment Group", y="Number of Patients", fill="Treatments")+scale_fill_manual(values=c("lightblue", "navy"))+facet_wrap(~SEX)
+  
+  ggplotly(outcome_1)
+  
+})
+
 
 
 }

@@ -27,8 +27,7 @@ sidebarMenu(id="navigation",
     menuItem("Clinical and health status", tabName = "Baseline_Characteristics", icon=icon("notes-medical")), 
     menuItem("Understanding the Data", tabName = "Understanding_the_data", icon=icon("chart-simple")),
     menuItem("Comparing the Data", tabName = "comparing_characteristics", icon=icon("chart-line")),
-    menuItem("Patient Ouctomes", tabName = "patient_outcomes", icon=icon("heart-pulse")), 
-    menuItem("DIG Trial Raw Data", tabName ="raw_data", icon=icon("calculator")))
+    menuItem("Patient Ouctomes", tabName = "patient_outcomes", icon=icon("heart-pulse")))
   )
 
 ##body##
@@ -125,7 +124,7 @@ tabItem(tabName = "comparing_characteristics", h2("Comparing the Data"), p("Here
 ###Comparing measurements 
                         
                         tabPanel("Comparing Measurements", selectInput("x_axis", "Select first measurement:", choices = c("Ejection Fraction (%)" = "EJF_PER" ,"Age" = "AGE","BMI" = "BMI", "Systolic blood pressure" = "SYSBP", "DIastolic blood pressure" = "DIABP", "Heart rate" = "HEARTRTE", "Serum creatinine" = "CREAT", "Serum Potassium" = "KLEVEL")),
-                                  selectInput("y_axis", "Select second measurement:", choices = c("Ejection Fraction (%)" = "EJF_PER" ,"Age" = "AGE","BMI" = "BMI", "Systolic blood pressure" = "SYSBP", "Diastolic blood pressure" = "DIABP", "Heart rate" = "HEARTRTE", "Serum creatinine" = "CREAT", "Serum Potassium" = "KLEVEL"), selected = "BMI"), plotlyOutput("comp_scatter"), p("Each point represents an individual participant, allowing the relationship between the two selected measurements"), hr(), h3("Baseline Characteristics by Treatment Group", plotOutput("comp_boxplot"), p("The boxplots compare the distribution of selected clinical measurements between the Placebo and Digoxin treatment groups."))),
+                                  selectInput("y_axis", "Select second measurement:", choices = c("Ejection Fraction (%)" = "EJF_PER" ,"Age" = "AGE","BMI" = "BMI", "Systolic blood pressure" = "SYSBP", "Diastolic blood pressure" = "DIABP", "Heart rate" = "HEARTRTE", "Serum creatinine" = "CREAT", "Serum Potassium" = "KLEVEL"), selected = "BMI"), plotlyOutput("comp_scatter"), p("Each point represents an individual participant, allowing the relationship between the two selected measurements"), hr(), h3("Baseline Characteristics by Treatment Group", plotlyOutput("comp_boxplot"), p("The boxplots compare the distribution of selected clinical measurements between the Placebo and Digoxin treatment groups."))),
                 
 
 
@@ -152,12 +151,10 @@ tabItem(tabName = "patient_outcomes", h2("Patient Outcomes"),
                         tabPanel("Patient outcomes", p("here you can explore the patients outcomes in the trial."), 
                                  fluidRow(column(width=4, 
                                 selectInput(inputId="TRTMT_outcome", label="Select Treatment Group:", choices=c("All", "Placebo", "Digoxin"), multiple=FALSE), 
-                                 selectInput(inputId="DEATH_outcome", label="Select Patient outcome:", choices=c("Dead", "Alive"), multiple=FALSE), 
-                                 radioButtons(inputId="SEX_outcome", label="Select Participant Sex:", choices=c("All","Female", "Male")),
-                                 radioButtons(inputId="RACE_outcome", label="Select Participant Race:", choices=c("All", "White", "Nonwhite"))), 
-                        column(width=8, box(width=12, title ="Scatter Plot", collapsible=TRUE,background="light-blue", solidHeader = TRUE, 
-                                            plotlyOutput("outcomeplot1")))),
-                 fluidRow(box(width=12, title="Data", collapsible=TRUE, solidHeader = TRUE, DT::DTOutput("table2")))),
+                                 selectInput(inputId="DEATH_outcome", label="Select Patient outcome:", choices=c("Alive", "Death"), multiple=FALSE), 
+                                 radioButtons(inputId="RACE_outcome", label="Select Participant Race:", choices=c("All","White", "Nonwhite"))), 
+                        column(width=8, box(width=12, title ="Bar chart of Patient Outcomes", collapsible=TRUE,background="light-blue", solidHeader = TRUE, 
+                                            plotlyOutput("outcomeplot1"))))),
                         ### comparing characteristics vs outcomes
                         tabPanel("Characteristics vs Outcomes",
                                  p("Here how baseline patient characteristics and measurements are associated with patient outcomes during the DIG trial can be explored."),
@@ -187,9 +184,7 @@ tabItem(tabName = "patient_outcomes", h2("Patient Outcomes"),
                                           column(width = 6, selectInput("outcome_cat", "Select Patient Outcome:",
                                                                         choices = c("Mortality" = "DEATH",
                                                                                     "Hospitalisation" = "HOSP", "Cardiovascular Disease" = "CVD",
-                                                                                    "Worsening Heart Failure" = "WHF")))), plotlyOutput("outcomes_barplot"), p("The chart displays the percentage of participants experiencing each selected outcome across the categories of the chosen baseline characteristic."))))), 
-tabItem(tabName = "raw_data", h2("DIG Trial Raw Data"), 
-        fluidRow(box(width=12, title="Raw DIG Trial Data", collapsible=TRUE,solidHeader=TRUE, DT::DTOutput("table3"))))))
+                                                                                    "Worsening Heart Failure" = "WHF")))), plotlyOutput("outcomes_barplot"), p("The chart displays the percentage of participants experiencing each selected outcome across the categories of the chosen baseline characteristic.")))))))
 
 
 #ui#
