@@ -71,9 +71,7 @@ variable_labels <- c(AGE = "Age (years)", BMI = "BMI (kg/m²)",
                      NITRATES = "Nitrates", HYDRAL = "Hydralazine", VASOD = "Other Vasodilators",
                      EJF_PER = "Ejection Fraction (%)", CVD = "Cardiovascular Disease Hospitalistaion", WHF = "Worsening Heart Failure Hospitalisation")  
 function(input, output){
-  observeEvent(input$searchButton, {
-    print(input$searchText)
-  })
+  
 ### Server Home Page  - Pietro##
 
 ##slider for homepage##

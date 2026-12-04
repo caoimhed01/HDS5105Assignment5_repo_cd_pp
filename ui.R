@@ -20,7 +20,7 @@ dashboard_theme<- create_theme(adminlte_color(light_blue="#434C5E"),
                                adminlte_sidebar(width="250px", dark_bg = "#D8DEE9", dark_hover_bg = "#81A1C1", dark_color = "#2E3440"), adminlte_global(content_bg = "#FFF", box_bg = "#D8DEE9", info_box_bg="#D8DEE9"))
 
 ##sidebar##
-sidebar<-dashboardSidebar(width=250,sidebarSearchForm(textId="searchText", buttonId ="searchButton", label="Search..."),
+sidebar<-dashboardSidebar(width=250,
 sidebarMenu(id="navigation",
     menuItem("Home", tabName ="Home", icon=icon("home")), 
     menuItem("Participants Demographics", tabName = "Participants", icon=icon("id-card")), 
@@ -192,7 +192,7 @@ tabPanel("Participant overall Death", p("Here you can explore the participants o
                          radioButtons(inputId="RACE_overall", label="Select Participant Race:", choices=c("All","White", "Nonwhite")),
                          radioButtons(inputId="SEX_overall", label="Seclect Participant Sex:", choices=c("All", "Male", "Female"))), 
                   column(width=8, box(width=12, title ="Bar chart of Participant Overall Deaths.", collapsible=TRUE,background="light-blue", solidHeader = TRUE, 
-                                      plotlyOutput("overallmortality"), p("Figure 20: The barchart displays the participants overall cause of death following the trial. The number [1] cause of death was worsening heart failure, [2] other cardic reasons, [3] other vascular reasons, [4] unknown and [5] non-cardic and non-vascular, this is as per the offical article on the effects of digoxin on mortality (The Digitalis Investigation Group(1997))"))))))))))
+                                      plotlyOutput("overallmortality"), p("Figure 20: The barchart displays the participants overall cause of death following the trial. The number  cause of death was worsening heart failure, [2] other cardic reasons, [3] other vascular reasons, [4] unknown and [5] non-cardic and non-vascular, this is as per the offical article on the effects of digoxin on mortality (The Digitalis Investigation Group(1997))"))))))))))
 
 
 #ui#
