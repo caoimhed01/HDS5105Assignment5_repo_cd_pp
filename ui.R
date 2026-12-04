@@ -47,7 +47,7 @@ DIG trial was carried out as a randomized and double-blind trial. The trial was 
 On this app the data from the DIG trial can be explored specifically the outcomes and baseline data. Below the proportion of participants who received the placebo and whom received the Digoxin treatment is visualised. You can select an age range and visualise the percentage of participants within that range participating in the trial."),
                  fluidRow(infoBox("Total Participants in the Trial", nrow(dig.df), icon=icon("users-rays"), width=8, color="black")),
 fluidRow(column(width=8,box(title = "About the Digoxin Trial", background="light-blue", solidHeader=TRUE,width = NULL, 
-            p("Participants were randmoly assigned to received Digoxin or Placebo treatment. The percentage of participant's in both groups is visualised."), 
+            p("Participants were randomly assigned to received Digoxin or Placebo treatment. The percentage of participant's in both groups is visualised."), 
             plotlyOutput("Proportion_of_Participants"), height=550, p("Figure 1: The barchart displays the distribution of participants in the trial."))),
 column(width=4,box(width=NULL, title="Select Participants Age:", sliderInput("slider","Age range:", min= min(dig.df$AGE), max= max(dig.df$AGE), value=c(30,40))), 
        infoBoxOutput("digoxinBox", width=12), infoBoxOutput("placeboBox", width=12)))), 
@@ -86,7 +86,7 @@ tabItem(tabName = "Baseline_Characteristics",
 
 ### Signs and symptoms tab
 
-                  tabPanel("Signs and Symptoms", h3("Signs and Symptoms at Baseline"),p("Here the signs and symptoms recorded when the participants enetered the trial can be explored"), selectInput("symptoms_selection", "Select a sign or symptom:", choices = c("Shortness of breath at rest" = "RESTDYS", "Shortness of breath during activity" = "EXERTDYS", "Activity limitations" = "ACTLIMIT", "Peripheral swelling" = "PEDEMA", "Pulmonary crackles" = "RALES", "Elevated jugular venous pressure" = "ELEVJVP", "Additional heart sound(S3)" = "S3", "Pulmonary congestion" = "PULCONG" )),fluidRow(infoBoxOutput("symptomsBox", width=12)), plotlyOutput("symptomsPlot"), p("Figure 8: The chart displays the number of participants recorded in each category of the selected sign or symptom.")),
+                  tabPanel("Signs and Symptoms", h3("Signs and Symptoms at Baseline"),p("Here the signs and symptoms recorded when the participants entered the trial can be explored"), selectInput("symptoms_selection", "Select a sign or symptom:", choices = c("Shortness of breath at rest" = "RESTDYS", "Shortness of breath during activity" = "EXERTDYS", "Activity limitations" = "ACTLIMIT", "Peripheral swelling" = "PEDEMA", "Pulmonary crackles" = "RALES", "Elevated jugular venous pressure" = "ELEVJVP", "Additional heart sound(S3)" = "S3", "Pulmonary congestion" = "PULCONG" )),fluidRow(infoBoxOutput("symptomsBox", width=12)), plotlyOutput("symptomsPlot"), p("Figure 8: The chart displays the number of participants recorded in each category of the selected sign or symptom.")),
 
 ### Medical history tab
 
@@ -153,7 +153,7 @@ tabItem(tabName = "_outcomes", h2("Participant Outcomes"), p("On this page you c
                                 selectInput(inputId="TRTMT_outcome", label="Select Treatment Group:", choices=c("All", "Placebo", "Digoxin"), multiple=FALSE), 
                                  selectInput(inputId="DEATH_outcome", label="Select Participant outcome:", choices=c("Alive", "Death"), multiple=FALSE), 
                                  radioButtons(inputId="RACE_outcome", label="Select Participant Race:", choices=c("All","White", "Nonwhite")),
-                                radioButtons(inputId="SEX_outcome", label="Seclect Participant Sex:", choices=c("All", "Male", "Female"))), 
+                                radioButtons(inputId="SEX_outcome", label="Select Participant Sex:", choices=c("All", "Male", "Female"))), 
                         column(width=8, box(width=12, title ="Bar chart of Participant Outcomes", collapsible=TRUE,background="light-blue", solidHeader = TRUE, 
                                             plotlyOutput("outcomeplot1"), p("Figure 16: The barchart displays the participants overall outcomes following the trial."))))),
                         ### comparing characteristics vs outcomes
@@ -179,14 +179,14 @@ tabItem(tabName = "_outcomes", h2("Participant Outcomes"), p("On this page you c
                                  fluidRow(column(width = 6, selectInput("outcome_char", "Select Characteristic:",
                                                                         choices = list("Demographics" = c("Sex" = "SEX", "Race" = "RACE"),
                                                                                        "Heart Health" = c("NYHA Functional Class" = "FUNCTCLS"),
-                                                                                       "Medical History" = c("Diabetes" = "DIABETES", "Hypertension" = "HYPERTEN", "Previous Heart Attack" = "PREVMI", "ANgina" = "ANGINA"),
+                                                                                       "Medical History" = c("Diabetes" = "DIABETES", "Hypertension" = "HYPERTEN", "Previous Heart Attack" = "PREVMI", "Angina" = "ANGINA"),
                                                                                        "Signs and symptoms" = c("Shortness of breath at rest" = "RESTDYS", "Shortness of breath during activity" = "EXERTDYS", "Activity limitations" = "ACTLIMIT", "Peripheral swelling" = "PEDEMA", "Pulmonary crackles" = "RALES", "Elevated jugular venous pressure" = "ELEVJVP", "Additional heart sound(S3)" = "S3", "Pulmonary congestion" = "PULCONG" ),
-                                                                                       "Medication Use" = c("Potassium-sparing dieuretics" = "DIURETK", "Other diuretics" = "DIURET", "ACE inhibitors" = "ACEINHIB", "Nitrates" = "NITRATES", "Hydralazine" = "HYDRAL", "Other vasodilators" = "VASOD")))),
+                                                                                       "Medication Use" = c("Potassium-sparing diuretics" = "DIURETK", "Other diuretics" = "DIURET", "ACE inhibitors" = "ACEINHIB", "Nitrates" = "NITRATES", "Hydralazine" = "HYDRAL", "Other vasodilators" = "VASOD")))),
                                           column(width = 6, selectInput("outcome_cat", "Select Participant Outcome:",
                                                                         choices = c("Mortality" = "DEATH",
                                                                                     "Hospitalisation" = "HOSP", "Cardiovascular Disease" = "CVD",
                                                                                     "Worsening Heart Failure" = "WHF")))), plotlyOutput("outcomes_barplot"), p("Figure 18: The chart displays the percentage of participants experiencing each selected outcome across the categories of the chosen baseline characteristic.")),
-tabPanel("Participant overall Death", p("here you can explore the participants overall deaths within the trial."), 
+tabPanel("Participant overall Death", p("Here you can explore the participants overall deaths within the trial."), 
          fluidRow(column(width=4, 
                          selectInput(inputId="TRTMT_overall", label="Select Treatment Group:", choices=c("All", "Placebo", "Digoxin"), multiple=FALSE), 
                          radioButtons(inputId="RACE_overall", label="Select Participant Race:", choices=c("All","White", "Nonwhite")),
