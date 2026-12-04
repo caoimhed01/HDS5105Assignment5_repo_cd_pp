@@ -185,7 +185,14 @@ tabItem(tabName = "patient_outcomes", h2("Patient Outcomes"),
                                           column(width = 6, selectInput("outcome_cat", "Select Patient Outcome:",
                                                                         choices = c("Mortality" = "DEATH",
                                                                                     "Hospitalisation" = "HOSP", "Cardiovascular Disease" = "CVD",
-                                                                                    "Worsening Heart Failure" = "WHF")))), plotlyOutput("outcomes_barplot"), p("Figure 18: The chart displays the percentage of participants experiencing each selected outcome across the categories of the chosen baseline characteristic.")))))))
+                                                                                    "Worsening Heart Failure" = "WHF")))), plotlyOutput("outcomes_barplot"), p("Figure 18: The chart displays the percentage of participants experiencing each selected outcome across the categories of the chosen baseline characteristic.")),
+tabPanel("Patient overall Death", p("here you can explore the participants overall deaths within the trial."), 
+         fluidRow(column(width=4, 
+                         selectInput(inputId="TRTMT_overall", label="Select Treatment Group:", choices=c("All", "Placebo", "Digoxin"), multiple=FALSE), 
+                         radioButtons(inputId="RACE_overall", label="Select Participant Race:", choices=c("All","White", "Nonwhite")),
+                         radioButtons(inputId="SEX_overall", label="Seclect Participant Sex:", choices=c("All", "Male", "Female"))), 
+                  column(width=8, box(width=12, title ="Bar chart of Patient Overall Deaths.", collapsible=TRUE,background="light-blue", solidHeader = TRUE, 
+                                      plotlyOutput("overallmortality"), p("Figure 19: The barchart displays the participants overall cause of death following the trial."))))))))))
 
 
 #ui#

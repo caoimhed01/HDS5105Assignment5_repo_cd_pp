@@ -504,11 +504,44 @@ outcomeplot_page<-reactive({
 
 output$outcomeplot1<-renderPlotly({
   outcome_1<- ggplot(data=outcomeplot_page(), aes(x=TRTMT, fill=TRTMT))+
-    geom_bar(apha=1, position="dodge")+labs(title="Overall Patient Outcomes", x="Treatment Group", y="Number of Patients", fill="Treatments")+scale_fill_manual(values=c("lightblue", "navy"))+facet_wrap(~SEX)
+    geom_bar(alpha=1, position="dodge")+labs(title="Overall Patient Outcomes", x="Treatment Group", y="Number of Patients", fill="Treatments")+scale_fill_manual(values=c("lightblue", "navy"))+facet_wrap(~SEX)
   
   ggplotly(outcome_1)
   
 })
+
+
+outcomeplot_overall<-reactive({
+  
+  outcomeplot_overall.df <- dig.df%>%
+    filter(DEATH=="Death")
+  
+  if(input$TRTMT_overall != "All"){
+    outcomeplot_overall.df <- outcomeplot_overall.df%>%
+      filter(TRTMT == input$TRTMT_overall)
+  }
+  
+  if(input$RACE_overall != "All"){
+    outcomeplot_overall.df <- outcomeplot_overall.df%>%
+      filter(RACE == input$RACE_overall)
+    
+  }
+  if(input$SEX_overall !="All"){
+    outcomeplot_overall.df<-outcomeplot_overall.df%>%
+      filter(SEX == input$SEX_overall)
+  }
+  outcomeplot_overall.df
+})
+
+output$overallmortality<-renderPlotly({
+  overallmortality<- ggplot(data=outcomeplot_overall(), aes(x=factor(REASON), fill=TRTMT))+
+    geom_bar(alpha=1, position="dodge")+labs(title="Overall Patient Outcomes", x="Cause of Deaths", y="Number of Death", fill="Treatments")+scale_fill_manual(values=c( "cyan", "royalblue"))+facet_wrap(~TRTMT)
+  
+  ggplotly(overallmortality)
+  
+})
+
+
 
 
 
