@@ -148,7 +148,7 @@ ggplotly(race_plottt)
 })
 ##bmi plotly##
 output$bmiPlot<- renderPlotly({
-  bmi_plot<-ggplot(dig.df, aes(x=TRTMT, fill=TRTMT,y=BMI ))+geom_boxplot()+labs(x="Treatment Group", y="Number of Participants", fill="BMI")+theme_classic()+scale_fill_manual(values=c("cornflowerblue", "powderblue"))
+  bmi_plot<-ggplot(dig.df, aes(x=TRTMT, fill=TRTMT,y=BMI ))+geom_boxplot()+labs(x="Treatment Group", y="BMI (Kg/m*m)", fill="BMI")+theme_classic()+scale_fill_manual(values=c("cornflowerblue", "powderblue"))
 ggplotly(bmi_plot)
 })
 
