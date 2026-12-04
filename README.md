@@ -7,6 +7,6 @@ This repository was created and this project completed as part of the final assi
 This final assignment was to build and deploy a shiny/shinydashboard application that explores the DIG trial data set. 
 The aim of the app was to help users understand key aspects of the data and explore relationships between variables.
 
-
+URL to shiny app on shinyapps.io is https://caoimheduffy.shinyapps.io/hds5105assignment5_repo_cd_pp/
 
 
