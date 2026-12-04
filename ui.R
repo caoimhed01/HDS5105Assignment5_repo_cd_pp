@@ -113,7 +113,7 @@ tabItem(tabName= "Understanding_the_data",
           sliderInput("BMI", "Select Participant BMI Range:", min=14, max=64, value=c(30,40)), 
           sliderInput("AGE", "Select Participant Age Range:", min=21, max=90, value=c(30,40))), 
           column(width=8, box(width=12, title ="Scatter Plot", collapsible=TRUE,background="light-blue", solidHeader = TRUE, 
-                       plotlyOutput("demographicsplot1"), p("Figure 12: The barchart displays the distribution of demographic characteristics across participants in the trial.")))), 
+                       plotlyOutput("demographicsplot1"), p("Figure 12: The scatterplot displays the distribution of demographic characteristics across participants in the trial.")))), 
                    fluidRow(box(width=12, title="Data", collapsible=TRUE, solidHeader = TRUE, DT::DTOutput("table1"))))))),
 
 ### comparing characteristics UI Page -Pietro
@@ -192,7 +192,7 @@ tabPanel("Participant overall Death", p("Here you can explore the participants o
                          radioButtons(inputId="RACE_overall", label="Select Participant Race:", choices=c("All","White", "Nonwhite")),
                          radioButtons(inputId="SEX_overall", label="Seclect Participant Sex:", choices=c("All", "Male", "Female"))), 
                   column(width=8, box(width=12, title ="Bar chart of Participant Overall Deaths.", collapsible=TRUE,background="light-blue", solidHeader = TRUE, 
-                                      plotlyOutput("overallmortality"), p("Figure 20: The barchart displays the participants overall cause of death following the trial."))))))))))
+                                      plotlyOutput("overallmortality"), p("Figure 20: The barchart displays the participants overall cause of death following the trial. The number one cause of death was worsening heart failure, [2] other cardic reasons, [3] other vascular reasons, [4] unknown and [5] non-cardic and non-vascular, this is as per the offical article on the effects of digoxin on mortality (The Digitalis Investigation Group(1997))"))))))))))
 
 
 #ui#
