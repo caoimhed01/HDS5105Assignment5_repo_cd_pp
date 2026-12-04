@@ -68,7 +68,7 @@ variable_labels <- c(AGE = "Age (years)", BMI = "BMI (kg/m²)",
                      RALES = "Pulmonary crackles" , ELEVJVP ="Elevated jugular venous pressure" , S3 = "Additional heart sound(S3)" , 
                      PULCONG = "Pulmonary congestion", DEATH = "Mortality", HOSP = "Hospitalisation", RACE = "Race", PREVMI = "Previous Heart Attack",
                      ANGINA = "Angina", DIURETK = "Potassium-sparing diuretics", DIURET = "Other Diuretics", ACEINHIB = "ACE inhibitors",
-                     NITRATES = "Nitrates", HYDRAL = "Hydralazine", VASOD = "Other Vasodilators", CVD = "Cardiovascular Disease", WHF = "Worsening Heart Failure",
+                     NITRATES = "Nitrates", HYDRAL = "Hydralazine", VASOD = "Other Vasodilators",
                      EJF_PER = "Ejection Fraction (%)", CVD = "Cardiovascular Disease Hospitalistaion", WHF = "Worsening Heart Failure Hospitalisation")  
 function(input, output){
   observeEvent(input$searchButton, {
@@ -346,13 +346,12 @@ output$comp_scatter <- renderPlotly({
 })
 
 output$comp_boxplot <- renderPlotly({
-  dig.df %>%
-    filter(KLEVEL < 10)%>%
-    gather(key = "Variable", value= "value", AGE, BMI, KLEVEL, CREAT, DIABP, SYSBP, EJF_PER)%>%
-    boxplot_comp<- ggplot(aes(x= TRTMT, y = value, fill = TRTMT)) +
+  boxplot_data.df <- dig.df %>%
+    pivot_longer(cols = c(AGE, BMI, KLEVEL, CREAT, DIABP, SYSBP, EJF_PER), names_to = "Variable", values_to = "value")
+    boxplot_comp<- ggplot(boxplot_data.df, aes(x= TRTMT, y = value, fill = TRTMT)) +
     geom_boxplot()+
     facet_wrap(~ Variable, scales = "free_y")+
-    labs(x = "Treatment Group", y = "Value") +
+    labs(x = "Treatment Group", y = "Value", fill = "Treatment Group") +
     scale_fill_manual(values = c("cyan2", "cyan4"))
     ggplotly(boxplot_comp)
 })
